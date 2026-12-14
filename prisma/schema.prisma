@@ -99,3 +99,19 @@ model SalaryEntry {
   @@index([timestamp])
   @@map("salary_entries")
 }
+
+model Job {
+  id        String   @id
+  company   String
+  title     String
+  location  String
+  url       String
+  ats       String
+  salary    String?
+  postedAt  String
+  updatedAt DateTime @updatedAt
+
+  @@index([company])
+  @@index([ats])
+  @@map("jobs")
+}

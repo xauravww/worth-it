@@ -7,40 +7,40 @@ import { ArrowRight, Search } from "lucide-react";
 
 const TRENDING_CHECKS = [
   {
-    badge: "New",
-    badgeStyle: "bg-brand-lime text-brand-black border-brand-black",
-    title: "Sony WH-1000XM5",
-    subtitle: "Audio / Flagship",
-    price: "$298",
-    image:
-      "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?q=80&w=800&auto=format&fit=crop",
-  },
-  {
-    badge: null,
-    badgeStyle: "",
-    title: "MacBook Air M3",
-    subtitle: "Laptop / 13-Inch",
-    price: "$949",
-    image:
-      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop",
-  },
-  {
     badge: "Hot",
-    badgeStyle: "bg-brand-black text-brand-lime border-brand-white",
-    title: "Nike Air Max",
-    subtitle: "Sneakers / Limited",
-    price: "$150",
+    badgeStyle: "bg-brand-lime text-brand-black border-brand-black",
+    title: "React Developer 3 yrs",
+    subtitle: "Frontend / Bengaluru",
+    price: "₹16.5 LPA",
     image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
   },
   {
     badge: null,
     badgeStyle: "",
-    title: "Keychron Q1 Pro",
-    subtitle: "Mechanical / Custom",
-    price: "$199",
+    title: "Product Manager 5 yrs",
+    subtitle: "Product / Mumbai",
+    price: "₹28 LPA",
     image:
-      "https://images.unsplash.com/photo-1595225476474-87563907a212?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop",
+  },
+  {
+    badge: "New",
+    badgeStyle: "bg-brand-black text-brand-lime border-brand-white",
+    title: "Backend Engineer 2 yrs",
+    subtitle: "Node & Go / Gurugram",
+    price: "₹18 LPA",
+    image:
+      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop",
+  },
+  {
+    badge: null,
+    badgeStyle: "",
+    title: "Data Analyst 1 yr",
+    subtitle: "SQL & Python / Pune",
+    price: "₹9.5 LPA",
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
   },
 ];
 
@@ -59,9 +59,9 @@ export default function LandingPage() {
     ].filter(Boolean);
     const query = parts.join(" ");
     if (query) {
-      router.push(`/demo?q=${encodeURIComponent(query)}`);
+      router.push(`/salary?q=${encodeURIComponent(query)}`);
     } else {
-      router.push("/demo");
+      router.push("/salary");
     }
   };
 
@@ -94,25 +94,25 @@ export default function LandingPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-wider">
-                    Product / URL
+                    Role &amp; Experience
                   </label>
                   <input
                     type="text"
                     value={productQuery}
                     onChange={(e) => setProductQuery(e.target.value)}
-                    placeholder="SONY WH-1000XM5"
+                    placeholder="REACT DEV 3 YRS"
                     className="w-full border-2 border-brand-black p-3 bg-white font-mono text-sm focus:outline-none focus:ring-4 focus:ring-brand-lime"
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-wider">
-                    Target Price
+                    Current CTC
                   </label>
                   <input
                     type="text"
                     value={targetPrice}
                     onChange={(e) => setTargetPrice(e.target.value)}
-                    placeholder="$250 MAX"
+                    placeholder="14 LPA"
                     className="w-full border-2 border-brand-black p-3 bg-white font-mono text-sm focus:outline-none focus:ring-4 focus:ring-brand-lime"
                   />
                 </div>
@@ -120,13 +120,13 @@ export default function LandingPage() {
 
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase tracking-wider">
-                  Context or Retailer Notes
+                  City or Skills
                 </label>
                 <textarea
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="COMPARE AMAZON, BEST BUY & HISTORICAL LOWS"
+                  placeholder="IN BENGALURU, NEXT.JS, TYPESCRIPT"
                   className="w-full border-2 border-brand-black p-3 bg-white font-mono text-sm focus:outline-none focus:ring-4 focus:ring-brand-lime resize-none"
                 />
               </div>
@@ -135,7 +135,7 @@ export default function LandingPage() {
                 type="submit"
                 className="w-full bg-brand-black text-brand-white py-4 font-bold uppercase tracking-widest hover:bg-brand-lime hover:text-brand-black transition-all border-2 border-brand-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm active:translate-x-[4px] active:translate-y-[4px] active:shadow-none flex items-center justify-center gap-2 cursor-pointer"
               >
-                Run Price Check <Search className="w-4 h-4" />
+                Check My CTC <Search className="w-4 h-4" />
               </button>
             </form>
           </div>
@@ -148,9 +148,9 @@ export default function LandingPage() {
 
             <div className="relative w-full max-w-lg mx-auto transform hover:scale-105 transition-transform duration-500 p-6">
               <img
-                src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=1000&auto=format&fit=crop"
-                alt="Featured Product"
-                className="w-full h-auto drop-shadow-2xl relative z-10 rotate-[-15deg] block border-2 border-brand-black"
+                src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1000&auto=format&fit=crop"
+                alt="Tech Workspace"
+                className="w-full h-auto drop-shadow-2xl relative z-10 rotate-[-8deg] block border-2 border-brand-black"
               />
 
               {/* Hotspots */}
@@ -159,7 +159,7 @@ export default function LandingPage() {
                   1
                 </div>
                 <div className="absolute left-10 top-0 w-48 bg-white border-2 border-brand-black p-2 text-xs font-bold uppercase transition-opacity duration-200 pointer-events-none opacity-0 group-hover:opacity-100">
-                  Live Store Prices
+                  Live Job Openings
                 </div>
                 <div className="absolute right-full top-1/2 h-0.5 bg-brand-black transition-all duration-200 w-0 group-hover:w-8" />
               </div>
@@ -169,7 +169,7 @@ export default function LandingPage() {
                   2
                 </div>
                 <div className="absolute left-10 top-0 w-48 bg-white border-2 border-brand-black p-2 text-xs font-bold uppercase transition-opacity duration-200 pointer-events-none opacity-0 group-hover:opacity-100">
-                  Store Comparison
+                  CTC Benchmarks
                 </div>
                 <div className="absolute right-full top-1/2 h-0.5 bg-brand-black transition-all duration-200 w-0 group-hover:w-8" />
               </div>
@@ -179,7 +179,7 @@ export default function LandingPage() {
                   3
                 </div>
                 <div className="absolute left-10 top-0 w-48 bg-white border-2 border-brand-black p-2 text-xs font-bold uppercase transition-opacity duration-200 pointer-events-none opacity-0 group-hover:opacity-100">
-                  Price History
+                  Experience Match
                 </div>
                 <div className="absolute right-full top-1/2 h-0.5 bg-brand-black transition-all duration-200 w-0 group-hover:w-8" />
               </div>
@@ -189,7 +189,7 @@ export default function LandingPage() {
                   4
                 </div>
                 <div className="absolute left-10 top-0 w-48 bg-white border-2 border-brand-black p-2 text-xs font-bold uppercase transition-opacity duration-200 pointer-events-none opacity-0 group-hover:opacity-100">
-                  Fair Price Check
+                  Fair Pay Check
                 </div>
                 <div className="absolute right-full top-1/2 h-0.5 bg-brand-black transition-all duration-200 w-0 group-hover:w-8" />
               </div>
@@ -198,7 +198,7 @@ export default function LandingPage() {
             {/* Floating text bubbles */}
             <div className="absolute top-10 left-10 bg-white border-2 border-brand-black p-3 max-w-[210px] shadow-brutal rotate-[-2deg] hidden md:block">
               <p className="text-xs font-mono">
-                Worth-It™: checks live stores &amp; price history to spot fake discounts in seconds.
+                Worth-It™: benchmarks your CTC against live Indian tech openings in seconds.
               </p>
             </div>
             <div className="absolute bottom-16 right-10 bg-white border-2 border-brand-black p-3 max-w-[210px] shadow-brutal rotate-[3deg] hidden md:block">
@@ -215,21 +215,21 @@ export default function LandingPage() {
         <div className="max-w-[1920px] mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
             <h2 className="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-none">
-              Trending <br />
+              Popular <br />
               <span className="text-brand-lime bg-brand-black px-4 inline-block transform -rotate-2">
-                Checks
+                Roles
               </span>
             </h2>
             <div className="flex items-center gap-4">
               <p className="font-mono text-sm max-w-xs text-right hidden md:block">
-                Most queried products right now. <br />
-                Real-time valuation across verified retailers.
+                Most checked tech roles right now. <br />
+                Real-time CTC benchmarks across India.
               </p>
               <Link
-                href="/demo"
+                href="/jobs"
                 className="bg-brand-white border-2 border-brand-black px-6 py-3 font-bold uppercase text-sm hover:bg-brand-lime transition-colors shadow-brutal"
               >
-                View All
+                View Jobs
               </Link>
             </div>
           </div>
@@ -251,22 +251,22 @@ export default function LandingPage() {
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                   <Link
-                    href={`/demo?q=${encodeURIComponent(item.title)}`}
+                    href={`/salary?q=${encodeURIComponent(item.title)}`}
                     className="absolute bottom-0 left-0 w-full bg-brand-black text-white py-4 font-bold uppercase translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex items-center justify-center gap-2 hover:bg-brand-lime hover:text-brand-black border-t-2 border-brand-black"
                   >
-                    Check Price <Search className="w-4 h-4" />
+                    Check CTC <Search className="w-4 h-4" />
                   </Link>
                 </div>
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h3 className="font-bold uppercase text-xl leading-tight group-hover:text-brand-lime bg-brand-black text-white px-1 inline-block transition-colors">
+                <div className="flex justify-between items-start gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-bold uppercase text-lg leading-tight group-hover:text-brand-lime bg-brand-black text-white px-1 inline-block transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-xs text-gray-500 font-mono mt-1 uppercase">
                       {item.subtitle}
                     </p>
                   </div>
-                  <span className="font-mono font-bold text-lg border-b-2 border-brand-lime">
+                  <span className="font-mono font-bold text-base border-b-2 border-brand-lime whitespace-nowrap shrink-0">
                     {item.price}
                   </span>
                 </div>
@@ -288,9 +288,6 @@ export default function LandingPage() {
 
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-24">
-            <p className="text-brand-lime font-mono uppercase tracking-widest mb-4">
-              /// Brutal Accuracy
-            </p>
             <h2 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter text-transparent text-stroke-white">
               The Process
             </h2>
@@ -304,10 +301,10 @@ export default function LandingPage() {
                 1
               </div>
               <h3 className="text-3xl font-black uppercase text-center mb-4 italic">
-                Paste Product
+                Enter Role &amp; CTC
               </h3>
               <p className="text-center font-mono text-gray-400 text-sm leading-relaxed px-4">
-                Enter any product name or store link. Add your city if you want local prices.
+                Type your job title, years of experience, city, and current CTC.
               </p>
             </div>
 
@@ -316,10 +313,10 @@ export default function LandingPage() {
                 2
               </div>
               <h3 className="text-3xl font-black uppercase text-center mb-4 italic">
-                Compare Stores
+                Scan Live Jobs
               </h3>
               <p className="text-center font-mono text-gray-400 text-sm leading-relaxed px-4">
-                We check live online stores and compare against recent price drops.
+                We check live tech openings and real Indian salary benchmarks.
               </p>
             </div>
 
@@ -328,20 +325,20 @@ export default function LandingPage() {
                 3
               </div>
               <h3 className="text-3xl font-black uppercase text-center mb-4 italic">
-                Get Answer
+                Know Your Worth
               </h3>
               <p className="text-center font-mono text-gray-400 text-sm leading-relaxed px-4">
-                See the average price, typical range, and whether it&apos;s worth buying today.
+                See the fair market CTC, typical range, and if you&apos;re underpaid.
               </p>
             </div>
           </div>
 
           <div className="text-center mt-20">
             <Link
-              href="/demo"
+              href="/salary"
               className="inline-block bg-brand-lime text-brand-black px-12 py-5 font-black uppercase tracking-widest text-lg hover:bg-white transition-colors border-2 border-white shadow-[8px_8px_0px_0px_#ffffff]"
             >
-              Start Price Check
+              Check My CTC
             </Link>
           </div>
         </div>
@@ -378,28 +375,29 @@ export default function LandingPage() {
           {/* Left Text Block */}
           <div className="md:col-span-5 flex flex-col justify-center space-y-6 pt-12">
             <div className="uppercase font-bold text-xs tracking-widest border-b border-brand-black w-fit pb-1">
-              Market Memory
+              Pay Transparency
             </div>
             <h2 className="text-5xl md:text-7xl font-black uppercase leading-none tracking-tighter">
-              Stay Tuned <br /> To Market <br /> Drops &amp; Alerts
+              Know Your <br /> Market <br /> Worth Today
             </h2>
             <p className="text-sm md:text-base font-mono leading-relaxed max-w-md">
-              Stores often raise prices before a sale. Worth-It checks real-time
-              store listings and past prices so you know if a deal is actually good.
+              Companies know the exact salary band for every role, and you should too.
+              Worth-It benchmarks your CTC against live Indian tech openings so
+              you never leave money on the table.
             </p>
 
             <Link
-              href="/demo"
+              href="/salary"
               className="w-fit bg-brand-white px-8 py-3 border-2 border-brand-black font-bold uppercase text-sm shadow-brutal hover:bg-brand-black hover:text-brand-white transition-colors flex items-center gap-2"
             >
-              Check a Price <ArrowRight className="w-4 h-4" />
+              Check My CTC <ArrowRight className="w-4 h-4" />
             </Link>
 
             <div className="relative mt-12 w-full max-w-sm">
               <div className="absolute -top-6 -left-6 text-4xl">⚡</div>
               <img
-                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop"
-                alt="Retail Analysis"
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop"
+                alt="Tech Team"
                 className="w-full h-[360px] object-cover border-2 border-brand-black shadow-brutal-lg grayscale hover:grayscale-0 transition-all duration-500"
               />
             </div>
@@ -410,11 +408,11 @@ export default function LandingPage() {
             <div className="absolute top-0 right-0 md:right-10 w-64 md:w-80 bg-white p-4 pb-12 border-2 border-brand-black shadow-brutal-lg rotate-3 hover:rotate-0 transition-all z-20 hover:z-50">
               <div className="flex justify-between text-[10px] font-bold uppercase mb-2">
                 <span>Worth-It</span>
-                <span>Verified 2026</span>
+                <span>Bengaluru 2026</span>
               </div>
               <img
-                src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop"
-                alt="Watch"
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop"
+                alt="Developer Workspace"
                 className="w-full aspect-[4/5] object-cover border border-brand-gray"
               />
             </div>
@@ -422,11 +420,11 @@ export default function LandingPage() {
             <div className="absolute top-[280px] left-0 md:left-10 w-56 bg-white p-3 pb-8 border-2 border-brand-black shadow-brutal-lg -rotate-6 hover:rotate-0 transition-all z-30 hover:z-50">
               <div className="flex justify-between text-[10px] font-bold uppercase mb-2">
                 <span>Worth-It</span>
-                <span>-24% Drop</span>
+                <span>+25% Hike</span>
               </div>
               <img
-                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=800&auto=format&fit=crop"
-                alt="Headphones"
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop"
+                alt="Tech Lead"
                 className="w-full aspect-square object-cover"
               />
             </div>
@@ -434,11 +432,11 @@ export default function LandingPage() {
             <div className="absolute bottom-16 left-10 md:left-32 w-60 bg-white p-3 pb-8 border-2 border-brand-black shadow-brutal-lg rotate-2 hover:rotate-0 transition-all z-10 hover:z-50">
               <div className="flex justify-between text-[10px] font-bold uppercase mb-2">
                 <span>Worth-It</span>
-                <span>Fair Value</span>
+                <span>Fair CTC</span>
               </div>
               <img
-                src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=800&auto=format&fit=crop"
-                alt="Camera"
+                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop"
+                alt="Engineering Sync"
                 className="w-full aspect-square object-cover"
               />
             </div>
@@ -446,11 +444,11 @@ export default function LandingPage() {
             <div className="absolute bottom-0 right-0 md:right-20 w-64 bg-white p-3 pb-8 border-2 border-brand-black shadow-brutal-lg -rotate-3 hover:rotate-0 transition-all z-20 hover:z-50">
               <div className="flex justify-between text-[10px] font-bold uppercase mb-2">
                 <span>Worth-It</span>
-                <span>Price Low</span>
+                <span>Remote India</span>
               </div>
               <img
-                src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=800&auto=format&fit=crop"
-                alt="Sunglasses"
+                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop"
+                alt="Startup Team"
                 className="w-full aspect-square object-cover"
               />
             </div>

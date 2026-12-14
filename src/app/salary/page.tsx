@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { AIInput } from "@/components/ui/ai-input";
 import { processSalaryRequest, SalaryResult } from "@/lib/salaryEngine";
 import { ExternalLink, Globe } from "lucide-react";
@@ -12,11 +13,13 @@ const SUGGESTIONS = [
   "Data Analyst 1 yr in Pune",
 ];
 
-export default function SalaryPage() {
+function SalaryContent() {
   const [result, setResult] = useState<SalaryResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [currentQuery, setCurrentQuery] = useState("");
   const [initialValue, setInitialValue] = useState("");
+  const searchParams = useSearchParams();
+  const lastAutoQueryRef = useRef<string | null>(null);
 
   const handleSubmit = async (value: string) => {
     if (!value.trim()) return;
@@ -30,9 +33,18 @@ export default function SalaryPage() {
     }
   };
 
+  useEffect(() => {
+    const query = searchParams.get("q");
+    if (query && lastAutoQueryRef.current !== query) {
+      lastAutoQueryRef.current = query;
+      setInitialValue(query);
+      handleSubmit(query);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
   return (
-    <main className="min-h-screen bg-brand-sky/10 text-brand-black font-sans selection:bg-brand-lime selection:text-brand-black flex flex-col items-center pt-6 lg:pt-10 overflow-x-hidden">
-      <div className="max-w-3xl w-full mx-auto px-4 min-h-[calc(100vh-10rem)] flex flex-col justify-between pb-12">
+    <div className="max-w-3xl w-full mx-auto px-4 min-h-[calc(100vh-10rem)] flex flex-col justify-between pb-12">
         {!result && !loading ? (
           <div className="flex-1 flex flex-col items-center justify-center py-16 text-center">
             <span className="inline-block bg-brand-lime border-2 border-brand-black px-3 py-1 font-mono font-bold uppercase text-xs shadow-brutal-sm mb-4">
@@ -224,6 +236,15 @@ export default function SalaryPage() {
           </div>
         )}
       </div>
+  );
+}
+
+export default function SalaryPage() {
+  return (
+    <main className="min-h-screen bg-brand-sky/10 text-brand-black font-sans selection:bg-brand-lime selection:text-brand-black flex flex-col items-center pt-6 lg:pt-10 overflow-x-hidden">
+      <Suspense fallback={<div className="p-12 font-mono text-sm uppercase">Loading...</div>}>
+        <SalaryContent />
+      </Suspense>
     </main>
   );
 }

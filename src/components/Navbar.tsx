@@ -14,8 +14,7 @@ export default function Navbar({ isAuthenticated = false }: { isAuthenticated?: 
 
   const publicItems = [
     { label: "Home", href: "/" },
-    { label: "Salary", href: "/salary" },
-    { label: "Trending", href: "/trending" },
+    { label: "Jobs", href: "/jobs" },
     { label: "Privacy", href: "/privacy" },
   ];
 
@@ -33,12 +32,10 @@ export default function Navbar({ isAuthenticated = false }: { isAuthenticated?: 
       {/* Top Marquee */}
       <div className="bg-brand-lime text-brand-black overflow-hidden py-2 whitespace-nowrap relative border-b-2 border-brand-black z-50">
         <div className="inline-block animate-marquee-left font-bold uppercase tracking-wider text-sm md:text-base">
-          <span className="mx-4">+++ LIVE MARKET DATA +++ REAL-TIME PRICE INTELLIGENCE</span>
-          <span className="mx-4">+++ INSTANT PRICE CHECKER +++ CHECK IF IT&apos;S WORTH-IT</span>
-          <span className="mx-4">+++ LIVE MARKET DATA +++ REAL-TIME PRICE INTELLIGENCE</span>
-          <span className="mx-4">+++ INSTANT PRICE CHECKER +++ CHECK IF IT&apos;S WORTH-IT</span>
-          <span className="mx-4">+++ LIVE MARKET DATA +++ REAL-TIME PRICE INTELLIGENCE</span>
-          <span className="mx-4">+++ INSTANT PRICE CHECKER +++ CHECK IF IT&apos;S WORTH-IT</span>
+          <span className="mx-4">+++ LIVE INDIA TECH SALARIES +++ CHECK IF YOUR CTC IS WORTH-IT +++ BETA ACCESS: FREE WHILE IT LASTS</span>
+          <span className="mx-4">+++ LIVE INDIA TECH SALARIES +++ CHECK IF YOUR CTC IS WORTH-IT +++ BETA ACCESS: FREE WHILE IT LASTS</span>
+          <span className="mx-4">+++ LIVE INDIA TECH SALARIES +++ CHECK IF YOUR CTC IS WORTH-IT +++ BETA ACCESS: FREE WHILE IT LASTS</span>
+          <span className="mx-4">+++ LIVE INDIA TECH SALARIES +++ CHECK IF YOUR CTC IS WORTH-IT +++ BETA ACCESS: FREE WHILE IT LASTS</span>
         </div>
       </div>
 
@@ -81,10 +78,10 @@ export default function Navbar({ isAuthenticated = false }: { isAuthenticated?: 
               </div>
             ) : (
               <Link
-                href="/demo"
+                href="/salary"
                 className="h-full flex items-center bg-brand-black text-brand-white px-8 font-bold text-sm uppercase hover:bg-brand-lime hover:text-brand-black transition-colors border-l-2 border-brand-black"
               >
-                Start Check
+                Check CTC
               </Link>
             )}
           </div>
