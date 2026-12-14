@@ -329,14 +329,13 @@ export default function SourcesPage() {
               {editingSourceId ? "Edit Source" : "Add Source"}
             </DialogTitle>
             <DialogDescription className="font-mono text-xs">
-              Configure a verified store domain.
+              Add a company or job source.
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSaveSource} className="space-y-4">
-            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Name (e.g. Amazon)" required className="rounded-none border-2 border-brand-black font-mono text-sm" />
-            <Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="URL (e.g. https://amazon.in)" required className="rounded-none border-2 border-brand-black font-mono text-sm" />
+            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Name (e.g. Razorpay)" required className="rounded-none border-2 border-brand-black font-mono text-sm" />
+            <Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="URL (e.g. https://razorpay.com/jobs)" required className="rounded-none border-2 border-brand-black font-mono text-sm" />
             <Input value={category} onChange={(e) => setCategory(e.target.value)} placeholder="Category" required className="rounded-none border-2 border-brand-black font-mono text-sm" />
-            <Input value={priceSelector} onChange={(e) => setPriceSelector(e.target.value)} placeholder="CSS Selector (optional)" className="rounded-none border-2 border-brand-black font-mono text-sm" />
             <DialogFooter>
               <Button type="submit" disabled={submitting} className="rounded-none border-2 border-brand-black bg-brand-black text-brand-white hover:bg-brand-lime hover:text-brand-black font-bold uppercase text-xs">
                 {submitting ? "Saving..." : "Save"}

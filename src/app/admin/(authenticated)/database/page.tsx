@@ -1,85 +1,81 @@
 export const dynamic = "force-dynamic";
 
-import { getEntries, deleteEntry } from "@/lib/actions";
 import prisma from "@/lib/db";
 import { Plus, Database } from "lucide-react";
-import Link from "next/link";
 import AdminTable from "@/components/admin/AdminTable";
 import AdminButton from "@/components/admin/AdminButton";
-import DatabaseRows from "@/components/admin/DatabaseRows";
 
-export default async function DatabasePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>;
-}) {
-  const params = await searchParams;
-  const currentPage = Number(params.page) || 1;
-  const { entries, totalCount } = await getEntries(1, 200);
-  const recentLogs = await prisma.log.findMany({
-    orderBy: { timestamp: "desc" },
-    take: 50,
-  });
-
-  const entriesWithJourney = entries.map((entry: any) => {
-    const matchedLog = recentLogs.find(
-      (l) =>
-        l.query.toLowerCase().includes(entry.item.toLowerCase()) ||
-        entry.item.toLowerCase().includes(l.query.toLowerCase())
-    );
-    return {
-      ...entry,
-      journey: (matchedLog?.journey as any[]) || null,
-      responseTime: matchedLog?.responseTime ?? null,
-    };
-  });
-
-  async function handleDelete(id: string) {
-    "use server";
-    await deleteEntry(id);
-  }
+export default async function SalaryHistoryPage() {
+  const [entries, totalCount] = await Promise.all([
+    prisma.salaryEntry.findMany({
+      orderBy: { timestamp: "desc" },
+      take: 100,
+    }),
+    prisma.salaryEntry.count(),
+  ]);
 
   return (
     <div className="max-w-7xl mx-auto overflow-x-hidden px-4 md:px-0">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b-2 border-brand-black pb-6">
         <div>
           <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none mb-2">
-            Price History
+            Salary History
           </h1>
           <p className="font-mono text-xs uppercase font-bold text-gray-500">
-            {totalCount} saved price entries
+            {totalCount} saved CTC entries
           </p>
         </div>
-        <AdminButton href="/demo">
-          <Plus className="w-4 h-4" /> Add Entry
+        <AdminButton href="/salary">
+          <Plus className="w-4 h-4" /> Check CTC
         </AdminButton>
       </div>
 
       <AdminTable
         headers={[
-          { label: "Item Details" },
+          { label: "Role" },
           { label: "Location" },
-          { label: "Price" },
+          { label: "Exp" },
+          { label: "CTC" },
           { label: "Date Added" },
-          { label: "Actions", align: "right" },
         ]}
-        searchPlaceholder="SEARCH ENTRIES..."
+        searchPlaceholder="SEARCH SALARIES..."
       >
-        <DatabaseRows entries={entriesWithJourney} onDelete={handleDelete} />
+        {entries.map((entry) => (
+          <tr key={entry.id} className="hover:bg-brand-lime/20 transition-colors">
+            <td className="px-6 py-4 max-w-xs font-bold text-sm uppercase tracking-tight truncate">
+              {entry.role}
+            </td>
+            <td className="px-6 py-4 max-w-[160px] font-mono text-xs font-bold text-gray-600 uppercase truncate">
+              {entry.location}
+            </td>
+            <td className="px-6 py-4 font-mono text-xs font-bold">
+              {entry.experienceYrs} yrs
+            </td>
+            <td className="px-6 py-4 text-lg font-black">
+              ₹{entry.ctcLpa} LPA
+            </td>
+            <td className="px-6 py-4 font-mono text-xs font-bold text-gray-500 uppercase">
+              {new Date(entry.timestamp).toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })}
+            </td>
+          </tr>
+        ))}
         {entries.length === 0 && (
           <tr>
             <td colSpan={5} className="px-8 py-24 text-center">
               <div className="flex flex-col items-center gap-4">
                 <Database className="w-10 h-10 text-gray-400" />
                 <p className="text-gray-500 font-mono text-xs font-bold uppercase tracking-widest">
-                  No saved price entries yet.
+                  No salary entries yet.
                 </p>
               </div>
             </td>
           </tr>
         )}
       </AdminTable>
-
     </div>
   );
 }

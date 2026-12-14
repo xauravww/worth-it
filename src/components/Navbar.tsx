@@ -20,7 +20,7 @@ export default function Navbar({ isAuthenticated = false }: { isAuthenticated?: 
 
   const adminItems = [
     { label: "Dashboard", href: "/admin/dashboard" },
-    { label: "Price History", href: "/admin/database" },
+    { label: "Salary History", href: "/admin/database" },
     { label: "Preferences", href: "/admin/preferences" },
     { label: "Reports", href: "/admin/reports" },
   ];
