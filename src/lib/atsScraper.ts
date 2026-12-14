@@ -271,5 +271,28 @@ export async function fetchFreshteamJobs(companySlug: string): Promise<ATSJob[]>
 }
 
 export async function fetchWorkdayJobs(workdayUrl: string, companyName: string): Promise<ATSJob[]> {
-  return fetchCustomCareerJobs(workdayUrl, companyName);
+  try {
+    const u = new URL(workdayUrl);
+    const tenant = u.hostname.split(".")[0];
+    const res = await fetch(`https://${u.hostname}/wday/cxs/${tenant}/External/jobs`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0" },
+      body: JSON.stringify({ appliedFacets: {}, limit: 20, offset: 0, searchText: "" }),
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return (data.jobPostings || []).map((j: any) => ({
+      id: `wd-${tenant}-${j.bulletFields?.[0] || j.externalPath}`,
+      company: companyName,
+      title: j.title || "",
+      location: j.locationsText || "Remote",
+      url: `https://${u.hostname}${j.externalPath || ""}`,
+      ats: "workday",
+      salary: null,
+      postedAt: j.postedOn || new Date().toISOString(),
+    }));
+  } catch {
+    return [];
+  }
 }

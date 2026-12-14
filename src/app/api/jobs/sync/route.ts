@@ -8,6 +8,7 @@ import {
   fetchLeverJobs,
   fetchRipplingJobs,
   fetchSmartRecruitersJobs,
+  fetchWorkdayJobs,
 } from "@/lib/atsScraper";
 import indiaCompanies from "@/lib/companies_india.json";
 import globalCompanies from "@/lib/companies.json";
@@ -35,6 +36,7 @@ export async function POST(req: Request) {
       if (host.includes("lever")) return fetchLeverJobs(slug);
       if (host.includes("rippling")) return fetchRipplingJobs(slug);
       if (host.includes("smartrecruiters")) return fetchSmartRecruitersJobs(slug);
+      if (host.includes("myworkdayjobs.com")) return fetchWorkdayJobs(`https://${host}`, slug);
       return fetchCustomCareerJobs(`https://${host}/careers`, slug);
     })
   );
