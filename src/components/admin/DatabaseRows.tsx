@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ExternalLink, Trash2, X } from "lucide-react";
 
 interface JourneyStep {
@@ -28,10 +28,29 @@ export default function DatabaseRows({
   onDelete: (id: string) => Promise<void>;
 }) {
   const [selected, setSelected] = useState<DatabaseEntry | null>(null);
+  const [visibleCount, setVisibleCount] = useState(10);
+  const sentinelRef = useRef<HTMLTableRowElement>(null);
+
+  const visibleEntries = entries.slice(0, visibleCount);
+  const hasMore = visibleCount < entries.length;
+
+  useEffect(() => {
+    if (!hasMore || !sentinelRef.current) return;
+    const observer = new IntersectionObserver(
+      (obs) => {
+        if (obs[0].isIntersecting) {
+          setVisibleCount((prev) => prev + 10);
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    observer.observe(sentinelRef.current);
+    return () => observer.disconnect();
+  }, [hasMore]);
 
   return (
     <>
-      {entries.map((entry) => (
+      {visibleEntries.map((entry) => (
         <tr key={entry.id} className="hover:bg-brand-lime/20 transition-colors group">
           <td className="px-6 py-4">
             <div className="font-bold text-brand-black uppercase tracking-tight text-sm group-hover:underline decoration-2 underline-offset-4">
@@ -82,6 +101,14 @@ export default function DatabaseRows({
           </td>
         </tr>
       ))}
+
+      {hasMore && (
+        <tr ref={sentinelRef}>
+          <td colSpan={5} className="px-6 py-4 text-center font-mono text-xs uppercase text-gray-500">
+            Loading more...
+          </td>
+        </tr>
+      )}
 
       {selected && (
         <div
@@ -150,6 +177,14 @@ export default function DatabaseRows({
                         </span>
                       </div>
                     ))}
+
+      {hasMore && (
+        <tr ref={sentinelRef}>
+          <td colSpan={5} className="px-6 py-4 text-center font-mono text-xs uppercase text-gray-500">
+            Loading more...
+          </td>
+        </tr>
+      )}
                   </div>
                 </div>
               )}

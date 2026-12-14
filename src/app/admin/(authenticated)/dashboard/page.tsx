@@ -29,7 +29,7 @@ export default async function DashboardPage() {
             className="flex items-center gap-2 px-6 py-3 border-2 border-black bg-black text-white font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
           >
             <Database className="w-4 h-4" />
-            Manage DB
+            Manage Price
           </a>
         </div>
       </div>
@@ -41,7 +41,6 @@ export default async function DashboardPage() {
             <div className="p-3 border-2 border-black bg-white group-hover:bg-blue-500 group-hover:text-white transition-colors">
               <Search className="w-6 h-6" />
             </div>
-            <span className="font-mono text-xs font-bold text-blue-600">+12% / wk</span>
           </div>
           <p className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-2">Total Operations</p>
           <p className="text-5xl font-black font-bold text-black">{stats.totalQueries}</p>
@@ -52,7 +51,6 @@ export default async function DashboardPage() {
             <div className="p-3 border-2 border-black bg-white group-hover:bg-emerald-500 group-hover:text-white transition-colors">
               <CheckCircle className="w-6 h-6" />
             </div>
-            <span className="font-mono text-xs font-bold text-emerald-600">Stable</span>
           </div>
           <p className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-2">Success Rate</p>
           <p className="text-5xl font-black font-bold text-black">{stats.successRate}%</p>

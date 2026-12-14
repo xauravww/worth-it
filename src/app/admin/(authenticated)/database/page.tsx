@@ -4,7 +4,6 @@ import { getEntries, deleteEntry } from "@/lib/actions";
 import prisma from "@/lib/db";
 import { Plus, Database } from "lucide-react";
 import Link from "next/link";
-import Pagination from "@/components/admin/Pagination";
 import AdminTable from "@/components/admin/AdminTable";
 import DatabaseRows from "@/components/admin/DatabaseRows";
 
@@ -15,7 +14,7 @@ export default async function DatabasePage({
 }) {
   const params = await searchParams;
   const currentPage = Number(params.page) || 1;
-  const { entries, totalPages, totalCount } = await getEntries(currentPage, 10);
+  const { entries, totalCount } = await getEntries(1, 200);
   const recentLogs = await prisma.log.findMany({
     orderBy: { timestamp: "desc" },
     take: 50,
@@ -83,9 +82,6 @@ export default async function DatabasePage({
         )}
       </AdminTable>
 
-      <div className="mt-8">
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
-      </div>
     </div>
   );
 }
