@@ -116,7 +116,7 @@ export default async function TrendingPage() {
             </p>
           </div>
           <Link
-            href="/demo"
+            href="/salary"
             className="w-fit bg-brand-black text-brand-white px-6 py-3 border-2 border-brand-black font-bold uppercase text-xs shadow-brutal hover:bg-brand-lime hover:text-brand-black transition-colors flex items-center gap-2"
           >
             Check Any Product <ArrowRight className="w-4 h-4" />

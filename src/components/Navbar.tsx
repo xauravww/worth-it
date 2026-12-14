@@ -111,7 +111,7 @@ export default function Navbar({ isAuthenticated = false }: { isAuthenticated?: 
               </Link>
             ))}
             <Link
-              href="/demo"
+              href="/salary"
               onClick={() => setMobileOpen(false)}
               className="block p-4 border-t-2 border-brand-black bg-brand-black text-brand-white font-bold uppercase text-center hover:bg-brand-lime hover:text-brand-black"
             >

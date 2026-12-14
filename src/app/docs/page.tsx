@@ -11,9 +11,11 @@ export default function DocsPage() {
     setOrigin(window.location.origin);
   }, []);
 
-  const curlExample = `curl -X POST ${origin}/api/price-check \\
+  const salaryCurl = `curl -X POST ${origin}/api/salary \\
   -H "Content-Type: application/json" \\
-  -d '{"query": "MacBook Air M3 in Mumbai"}'`;
+  -d '{"query": "React Developer 3 yrs in Bengaluru at 14 LPA"}'`;
+
+  const jobsCurl = `curl "${origin}/api/jobs?q=react&city=bengaluru&level=senior&offset=0&limit=30"`;
 
   return (
     <main className="bg-brand-white text-brand-black font-sans selection:bg-brand-lime selection:text-brand-black">
@@ -28,7 +30,7 @@ export default function DocsPage() {
             </h1>
           </div>
           <Link
-            href="/demo"
+            href="/salary"
             className="w-fit bg-brand-black text-brand-white px-5 py-2.5 border-2 border-brand-black font-bold uppercase text-xs shadow-brutal hover:bg-brand-lime hover:text-brand-black transition-colors flex items-center gap-2"
           >
             Try Live <ArrowRight className="w-4 h-4" />
@@ -36,34 +38,67 @@ export default function DocsPage() {
         </div>
       </section>
 
-      <section className="max-w-3xl mx-auto px-6 py-12 space-y-8">
-        <div className="space-y-3">
+      <section className="max-w-3xl mx-auto px-6 py-12 space-y-12">
+        {/* 1. Salary API */}
+        <div className="space-y-4">
           <h2 className="text-xl font-black uppercase tracking-tight">
-            Request (cURL){" "}
+            1. Salary &amp; CTC Check{" "}
             <span className="font-mono text-xs font-normal text-gray-500 normal-case">
               (no rate limits for a limited time)
             </span>
           </h2>
           <div className="bg-brand-black text-brand-lime border-2 border-brand-black p-5 shadow-brutal font-mono text-xs md:text-sm overflow-x-auto">
             <div className="flex items-center gap-2 text-white/60 mb-2 text-xs">
-              <Terminal className="w-4 h-4" /> Shell
+              <Terminal className="w-4 h-4" /> Request
             </div>
-            <pre>{curlExample}</pre>
+            <pre>{salaryCurl}</pre>
+          </div>
+          <div className="bg-brand-black text-brand-white border-2 border-brand-black p-5 shadow-brutal font-mono text-xs md:text-sm overflow-x-auto">
+            <div className="text-white/60 mb-2 text-xs">Response</div>
+            <pre>{`{
+  "marketCtcLpa": 16.5,
+  "verdict": "Fairly Paid",
+  "expectedRange": "₹14 LPA - ₹22 LPA",
+  "jobs": [
+    { "company": "razorpay", "title": "Frontend Engineer", "ats": "greenhouse" }
+  ]
+}`}</pre>
           </div>
         </div>
 
-        <div className="space-y-3">
+        {/* 2. Jobs Search API */}
+        <div className="space-y-4">
           <h2 className="text-xl font-black uppercase tracking-tight">
-            Response
+            2. Jobs Search{" "}
+            <span className="font-mono text-xs font-normal text-gray-500 normal-case">
+              (supports offset &amp; limit pagination)
+            </span>
           </h2>
+          <div className="border-2 border-brand-black bg-brand-gray/40 p-4 font-mono text-xs space-y-1.5">
+            <div><strong>q</strong> — search keyword (role, company, or city)</div>
+            <div><strong>city</strong> — <code>all</code> | <code>bengaluru</code> | <code>mumbai</code> | <code>hyderabad</code> | <code>pune</code> | <code>gurugram</code> | <code>remote</code></div>
+            <div><strong>level</strong> — <code>all</code> | <code>intern</code> | <code>entry</code> | <code>senior</code></div>
+            <div><strong>offset</strong> — starting row (default <code>0</code>) · <strong>limit</strong> — max rows per page (default <code>30</code>, max <code>100</code>)</div>
+          </div>
+          <div className="bg-brand-black text-brand-lime border-2 border-brand-black p-5 shadow-brutal font-mono text-xs md:text-sm overflow-x-auto">
+            <div className="flex items-center gap-2 text-white/60 mb-2 text-xs">
+              <Terminal className="w-4 h-4" /> Request
+            </div>
+            <pre>{jobsCurl}</pre>
+          </div>
           <div className="bg-brand-black text-brand-white border-2 border-brand-black p-5 shadow-brutal font-mono text-xs md:text-sm overflow-x-auto">
+            <div className="text-white/60 mb-2 text-xs">Response</div>
             <pre>{`{
-  "price": 84900,
-  "analysis": {
-    "verdict": "Fair Deal",
-    "expectedPriceRange": "₹83,000 - ₹95,000"
-  },
-  "webData": [{ "source": "flipkart.com", "title": "...", "url": "..." }]
+  "jobs": [
+    {
+      "id": "gh-8213969003",
+      "company": "tide",
+      "title": "Senior Frontend Engineer",
+      "location": "India, Bengaluru",
+      "url": "https://job-boards.greenhouse.io/tide/jobs/8213969003"
+    }
+  ],
+  "total": 412
 }`}</pre>
           </div>
         </div>
