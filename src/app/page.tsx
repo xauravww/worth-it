@@ -159,7 +159,7 @@ export default function LandingPage() {
                   1
                 </div>
                 <div className="absolute left-10 top-0 w-48 bg-white border-2 border-brand-black p-2 text-xs font-bold uppercase transition-opacity duration-200 pointer-events-none opacity-0 group-hover:opacity-100">
-                  Live Web Extraction
+                  Live Store Prices
                 </div>
                 <div className="absolute right-full top-1/2 h-0.5 bg-brand-black transition-all duration-200 w-0 group-hover:w-8" />
               </div>
@@ -169,7 +169,7 @@ export default function LandingPage() {
                   2
                 </div>
                 <div className="absolute left-10 top-0 w-48 bg-white border-2 border-brand-black p-2 text-xs font-bold uppercase transition-opacity duration-200 pointer-events-none opacity-0 group-hover:opacity-100">
-                  Deep Retailer Drill-Down
+                  Store Comparison
                 </div>
                 <div className="absolute right-full top-1/2 h-0.5 bg-brand-black transition-all duration-200 w-0 group-hover:w-8" />
               </div>
@@ -189,7 +189,7 @@ export default function LandingPage() {
                   4
                 </div>
                 <div className="absolute left-10 top-0 w-48 bg-white border-2 border-brand-black p-2 text-xs font-bold uppercase transition-opacity duration-200 pointer-events-none opacity-0 group-hover:opacity-100">
-                  Fair Value Verdict
+                  Fair Price Check
                 </div>
                 <div className="absolute right-full top-1/2 h-0.5 bg-brand-black transition-all duration-200 w-0 group-hover:w-8" />
               </div>
@@ -307,8 +307,7 @@ export default function LandingPage() {
                 Paste Product
               </h3>
               <p className="text-center font-mono text-gray-400 text-sm leading-relaxed px-4">
-                Drop any product name or retailer URL. Our parser normalizes specs,
-                variants, and regional currency instantly.
+                Enter any product name or store link. Add your city if you want local prices.
               </p>
             </div>
 
@@ -320,7 +319,7 @@ export default function LandingPage() {
                 Compare Stores
               </h3>
               <p className="text-center font-mono text-gray-400 text-sm leading-relaxed px-4">
-                We scan live online stores and past price drops to find the real market rate.
+                We check live online stores and compare against recent price drops.
               </p>
             </div>
 
@@ -329,11 +328,10 @@ export default function LandingPage() {
                 3
               </div>
               <h3 className="text-3xl font-black uppercase text-center mb-4 italic">
-                Get Verdict
+                Get Answer
               </h3>
               <p className="text-center font-mono text-gray-400 text-sm leading-relaxed px-4">
-                See the true market price, confidence score, and whether it&apos;s
-                actually worth buying today.
+                See the average price, typical range, and whether it&apos;s worth buying today.
               </p>
             </div>
           </div>
@@ -386,9 +384,8 @@ export default function LandingPage() {
               Stay Tuned <br /> To Market <br /> Drops &amp; Alerts
             </h2>
             <p className="text-sm md:text-base font-mono leading-relaxed max-w-md">
-              Retailers inflate MSRPs before every sale. Worth-It aggregates
-              real-time web context and crowdsourced memory to expose the
-              mathematical truth behind every price tag.
+              Stores often raise prices before a sale. Worth-It checks real-time
+              store listings and past prices so you know if a deal is actually good.
             </p>
 
             <Link

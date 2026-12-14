@@ -11,6 +11,7 @@ import {
   ArrowRight
 } from "lucide-react";
 import DashboardCharts from "@/components/admin/DashboardCharts";
+import AdminButton from "@/components/admin/AdminButton";
 
 export default async function DashboardPage() {
   const stats = await getStats();
@@ -24,13 +25,7 @@ export default async function DashboardPage() {
           </h1>
         </div>
         <div className="flex gap-4">
-          <a
-            href="/admin/database"
-            className="flex items-center gap-2 px-6 py-3 border-2 border-black bg-black text-white font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
-          >
-            <Database className="w-4 h-4" />
-            Manage Price
-          </a>
+          <AdminButton href="/admin/database"><Database className="w-4 h-4" /> Manage Price</AdminButton>
         </div>
       </div>
 

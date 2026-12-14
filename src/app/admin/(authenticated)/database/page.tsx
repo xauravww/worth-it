@@ -5,6 +5,7 @@ import prisma from "@/lib/db";
 import { Plus, Database } from "lucide-react";
 import Link from "next/link";
 import AdminTable from "@/components/admin/AdminTable";
+import AdminButton from "@/components/admin/AdminButton";
 import DatabaseRows from "@/components/admin/DatabaseRows";
 
 export default async function DatabasePage({
@@ -49,12 +50,9 @@ export default async function DatabasePage({
             {totalCount} saved price entries
           </p>
         </div>
-        <Link
-          href="/demo"
-          className="flex items-center gap-2 px-4 py-2.5 bg-brand-black border-2 border-brand-black font-bold uppercase tracking-widest text-xs text-brand-white hover:bg-brand-lime hover:text-brand-black transition-all shadow-brutal"
-        >
+        <AdminButton href="/demo">
           <Plus className="w-4 h-4" /> Add Entry
-        </Link>
+        </AdminButton>
       </div>
 
       <AdminTable

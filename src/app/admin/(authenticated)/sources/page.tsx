@@ -15,6 +15,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import AdminTable from "@/components/admin/AdminTable";
+import AdminButton from "@/components/admin/AdminButton";
 import {
   getTrustedSources,
   addTrustedSource,
@@ -163,12 +164,9 @@ export default function SourcesPage() {
 
         <TabsContent value="sources" className="space-y-6">
           <div className="flex justify-end">
-            <Button
-              onClick={openAddDialog}
-              className="h-11 px-5 text-xs font-bold uppercase tracking-widest rounded-none border-2 border-brand-black bg-brand-black text-brand-white hover:bg-brand-lime hover:text-brand-black shadow-brutal transition-all cursor-pointer"
-            >
-              <Plus className="w-4 h-4 mr-2" /> Add Source
-            </Button>
+            <AdminButton onClick={openAddDialog}>
+              <Plus className="w-4 h-4" /> Add Source
+            </AdminButton>
           </div>
 
           <AdminTable
@@ -246,12 +244,9 @@ export default function SourcesPage() {
 
         <TabsContent value="blacklist" className="space-y-6">
           <div className="flex justify-end">
-            <Button
-              onClick={() => setRuleDialogOpen(true)}
-              className="h-11 px-5 text-xs font-bold uppercase tracking-widest rounded-none border-2 border-brand-black bg-brand-black text-brand-white hover:bg-brand-lime hover:text-brand-black shadow-brutal transition-all cursor-pointer"
-            >
-              <Plus className="w-4 h-4 mr-2" /> Add Rule
-            </Button>
+            <AdminButton onClick={() => setRuleDialogOpen(true)}>
+              <Plus className="w-4 h-4" /> Add Rule
+            </AdminButton>
           </div>
 
           <AdminTable
