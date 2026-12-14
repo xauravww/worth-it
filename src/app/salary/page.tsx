@@ -152,6 +152,36 @@ export default function SalaryPage() {
                   </div>
                 </div>
 
+                {result.jobs && result.jobs.length > 0 && (
+                  <div className="space-y-4">
+                    <h3 className="font-black uppercase tracking-tight text-xl">
+                      Matching Open Roles ({result.jobs.length})
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {result.jobs.map((job) => (
+                        <a
+                          key={job.id}
+                          href={job.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block bg-white border-2 border-brand-black p-4 shadow-brutal-sm hover:-translate-y-1 hover:shadow-brutal hover:bg-brand-lime/15 transition-all"
+                        >
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-brand-lime border border-brand-black">
+                              {job.company}
+                            </span>
+                            <span className="font-mono text-[10px] uppercase text-gray-500">
+                              {job.ats}
+                            </span>
+                          </div>
+                          <h4 className="font-bold text-sm line-clamp-2 mb-1">{job.title}</h4>
+                          <p className="font-mono text-xs text-gray-500 truncate">{job.location}</p>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {result.sources.length > 0 && (
                   <div className="space-y-4">
                     <h3 className="font-black uppercase tracking-tight text-xl flex items-center gap-2">

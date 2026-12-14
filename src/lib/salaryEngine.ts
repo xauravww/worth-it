@@ -2,6 +2,14 @@
 
 import prisma from "@/lib/db";
 import { performWebSearch } from "@/lib/searchService";
+import {
+  ATSJob,
+  fetchAshbyJobs,
+  fetchGreenhouseJobs,
+  fetchLeverJobs,
+  fetchSmartRecruitersJobs,
+} from "@/lib/atsScraper";
+import indiaCompanies from "@/lib/companies_india.json";
 
 export interface SalaryResult {
   marketCtcLpa: number;
@@ -11,6 +19,7 @@ export interface SalaryResult {
   confidence: "Low" | "Medium" | "High";
   explanation: string;
   sources: { title: string; url: string; source: string }[];
+  jobs: ATSJob[];
 }
 
 export async function processSalaryRequest(query: string): Promise<SalaryResult> {
@@ -29,13 +38,14 @@ export async function processSalaryRequest(query: string): Promise<SalaryResult>
     .replace(/\b(at|for|with|ctc|salary)\b/gi, "")
     .trim() || query;
 
-  const [history, webResults] = await Promise.all([
+  const [history, webResults, jobs] = await Promise.all([
     prisma.salaryEntry.findMany({
       where: { role: { contains: role.split(" ")[0], mode: "insensitive" } },
       orderBy: { timestamp: "desc" },
       take: 10,
     }),
     performWebSearch(`${role} ${experienceYrs > 0 ? `${experienceYrs} years` : ""} salary in ${location} India LPA`),
+    fetchMatchingJobs(role),
   ]);
 
   if (currentCtcLpa && role.length > 2) {
@@ -109,6 +119,7 @@ Return ONLY valid JSON:
       confidence: parsed.confidence || "Medium",
       explanation: parsed.explanation || "Based on current Indian market listings.",
       sources,
+      jobs,
     };
   } catch {
     return {
@@ -119,6 +130,38 @@ Return ONLY valid JSON:
       confidence: "Low",
       explanation: "Estimated from available market listings.",
       sources,
+      jobs,
     };
   }
+}
+
+async function fetchMatchingJobs(role: string): Promise<ATSJob[]> {
+  const entries = Object.entries(indiaCompanies as Record<string, string>)
+    .filter(([, host]) =>
+      /greenhouse\.io|ashbyhq\.com|lever\.co|smartrecruiters\.com/.test(host)
+    )
+    .slice(0, 8);
+
+  const batches = await Promise.allSettled(
+    entries.map(([slug, host]) => {
+      if (host.includes("greenhouse")) return fetchGreenhouseJobs(slug);
+      if (host.includes("ashbyhq")) return fetchAshbyJobs(slug);
+      if (host.includes("lever")) return fetchLeverJobs(slug);
+      return fetchSmartRecruitersJobs(slug);
+    })
+  );
+
+  const keywords = role
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((w) => w.length > 2);
+
+  const allJobs = batches
+    .filter((b): b is PromiseFulfilledResult<ATSJob[]> => b.status === "fulfilled")
+    .flatMap((b) => b.value);
+
+  const matched = allJobs.filter((j) =>
+    keywords.some((kw) => j.title.toLowerCase().includes(kw))
+  );
+  return (matched.length > 0 ? matched : allJobs).slice(0, 6);
 }
