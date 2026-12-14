@@ -51,7 +51,7 @@ async function getLiveIndiaJobs(): Promise<ATSJob[]> {
 
   return batches
     .filter((b): b is PromiseFulfilledResult<ATSJob[]> => b.status === "fulfilled")
-  return { jobs: [] as ATSJob[], total: 0 };
+    .flatMap((b) => b.value.slice(0, 10));
 }
 
 export default async function JobsPage() {
