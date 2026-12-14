@@ -85,7 +85,7 @@ export default function SourcesPage() {
     setSubmitting(true);
     try {
       if (editingSourceId) {
-        await updateTrustedSource(editingSourceId, name, url, category, priceSelector);
+        await updateTrustedSource(editingSourceId, { name, url, category, priceSelector });
         toast.success("Source updated");
       } else {
         await addTrustedSource(name, url, category, priceSelector);
