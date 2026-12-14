@@ -90,8 +90,13 @@ export default async function RootLayout({
               <h4 className="font-bold uppercase text-white mb-4">Platform</h4>
               <ul className="space-y-2 text-sm text-gray-400 font-mono">
                 <li>
-                  <Link href="/demo" className="hover:text-brand-lime transition-colors">
-                    Live Price Check
+                  <Link href="/salary" className="hover:text-brand-lime transition-colors">
+                    Check Your CTC
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/jobs" className="hover:text-brand-lime transition-colors">
+                    Open Jobs
                   </Link>
                 </li>
                 <li>
@@ -119,7 +124,7 @@ export default async function RootLayout({
             </div>
 
             <div>
-              <h4 className="font-bold uppercase text-white mb-4">Price Alerts</h4>
+              <h4 className="font-bold uppercase text-white mb-4">Job Alerts</h4>
               <div className="relative group">
                 <div className="flex opacity-60 cursor-not-allowed">
                   <input

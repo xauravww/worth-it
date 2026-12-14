@@ -187,7 +187,14 @@ function SalaryContent() {
                             </span>
                           </div>
                           <h4 className="font-bold text-sm line-clamp-2 mb-1">{job.title}</h4>
-                          <p className="font-mono text-xs text-gray-500 truncate">{job.location}</p>
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="font-mono text-xs text-gray-500 truncate">{job.location}</p>
+                            {job.salary && (
+                              <span className="px-2 py-0.5 bg-brand-sky/40 border border-brand-black font-mono text-[10px] font-bold uppercase whitespace-nowrap">
+                                {job.salary}
+                              </span>
+                            )}
+                          </div>
                         </a>
                       ))}
                     </div>

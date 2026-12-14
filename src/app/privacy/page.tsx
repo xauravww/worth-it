@@ -14,7 +14,7 @@ export default function PrivacyPolicy() {
             Your Privacy
           </h1>
           <p className="font-mono text-sm md:text-base text-brand-black/80 max-w-xl">
-            We only check prices. We don&apos;t track who you are.
+            We only benchmark salaries and open roles. We don&apos;t track who you are.
           </p>
         </div>
       </section>
@@ -30,9 +30,9 @@ export default function PrivacyPolicy() {
           </div>
 
           <div className="bg-brand-lime/40 p-6 border-2 border-brand-black shadow-brutal">
-            <div className="font-black uppercase text-lg mb-2">Only Price Data</div>
+            <div className="font-black uppercase text-lg mb-2">Only Salary Data</div>
             <p className="font-mono text-sm text-gray-800">
-              We only save the product name, price, and city to improve averages.
+              We only save the role, experience, city, and CTC to improve benchmarks.
             </p>
           </div>
 
