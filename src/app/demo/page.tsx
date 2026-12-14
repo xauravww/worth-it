@@ -86,6 +86,7 @@ function WorthItContent() {
   const [loadingMessageIndex, setLoadingMessageIndex] = useState(0);
   const searchParams = useSearchParams();
   const loaderRef = useRef<HTMLDivElement>(null);
+  const lastAutoQueryRef = useRef<string | null>(null);
 
   const handleSubmit = async (value: string, forceDeep?: boolean) => {
     if (!value.trim()) return;
@@ -132,7 +133,8 @@ function WorthItContent() {
 
   useEffect(() => {
     const query = searchParams.get("q");
-    if (query) {
+    if (query && lastAutoQueryRef.current !== query) {
+      lastAutoQueryRef.current = query;
       setInitialValue(query);
       handleSubmit(query);
     }

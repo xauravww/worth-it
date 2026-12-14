@@ -655,9 +655,10 @@ export async function processPriceRequest(query: string, deepSearch: boolean = f
 
     const history = await searchSimilarEntries(query);
 
-    // Extract Item Name and Price with support for k, m suffixes
-    const priceWithSuffixMatch = query.match(/(?:₹|Rs\.?|rs\.?|\$|for|at)\s?(\d+(?:\.\d+)?)\s?(k|K|m|M)\b/i) ||
-      query.match(/(\d+(?:\.\d+)?)\s?(k|K|m|M)\s?(?:rs|rupees|bucks|inr)/i);
+    // Extract Item Name and Price with support for k, m, lakh, crore suffixes
+    const indianSuffixMatch = query.match(
+      /(?:₹|Rs\.?|rs\.?|\$|for|at)?\s?(\d+(?:\.\d+)?)\s?(k|m|lakh|lakhs|lac|lacs|crore|crores|cr)\b/i
+    );
 
     const standardPriceMatch = query.match(/(?:₹|Rs\.?|rs\.?|\$|for|at)\s?(\d+(?:,\d+)*)/i) ||
       query.match(/(\d+(?:,\d+)*)\s?(?:rs|rupees|bucks|inr)/i);
@@ -665,12 +666,19 @@ export async function processPriceRequest(query: string, deepSearch: boolean = f
     let extractedPrice: number | null = null;
     let matchToRemove: string | null = null;
 
-    if (priceWithSuffixMatch) {
-      const val = parseFloat(priceWithSuffixMatch[1]);
-      const suffix = priceWithSuffixMatch[2].toLowerCase();
-      const multiplier = suffix === 'k' ? 1000 : 1000000;
+    if (indianSuffixMatch) {
+      const val = parseFloat(indianSuffixMatch[1]);
+      const suffix = indianSuffixMatch[2].toLowerCase();
+      const multiplier =
+        suffix === "k"
+          ? 1000
+          : suffix === "m"
+          ? 1000000
+          : suffix.startsWith("cr")
+          ? 10000000
+          : 100000; // lakh / lac
       extractedPrice = Math.round(val * multiplier);
-      matchToRemove = priceWithSuffixMatch[0];
+      matchToRemove = indianSuffixMatch[0];
     } else if (standardPriceMatch) {
       const val = standardPriceMatch[1];
       extractedPrice = parseInt(val.replace(/,/g, ''));
@@ -748,7 +756,7 @@ export async function processPriceRequest(query: string, deepSearch: boolean = f
             verdict: "Analysis Pending",
             confidence: "Low",
             explanation:
-              "No clear prices found in quick search. Try Deep Search to scan full store pages.",
+              "No clear prices found for this product. Try searching with a shorter product name or model.",
           } as AnalysisResult,
           webData: finalWebData,
         };
