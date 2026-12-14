@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Public_Sans, Space_Mono } from "next/font/google";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -23,18 +24,20 @@ export const metadata: Metadata = {
   description: "AI-powered price tracking, market memory, and real-time valuation.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const isAuthenticated = Boolean(cookieStore.get("admin_token")?.value);
   return (
     <html lang="en">
       <head />
       <body
         className={`${publicSans.variable} ${spaceMono.variable} font-sans text-brand-black bg-brand-white overflow-x-hidden antialiased min-h-screen flex flex-col`}
       >
-        <Navbar />
+        <Navbar isAuthenticated={isAuthenticated} />
         <div className="flex-1">
           {children}
         </div>

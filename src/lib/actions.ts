@@ -687,6 +687,17 @@ export async function processPriceRequest(query: string, deepSearch: boolean = f
     const webData = await getWebMarketPrices(searchQuery, false);
     journey.push({ step: "web_search", durationMs: Date.now() - tSearch, detail: `${webData.length} results` });
 
+    const tPrefs = Date.now();
+    const [activeSources, activeRules] = await Promise.all([
+      prisma.trustedSource.count({ where: { isActive: true } }),
+      prisma.blacklistRule.count(),
+    ]);
+    journey.push({
+      step: "preferences_check",
+      durationMs: Date.now() - tPrefs,
+      detail: `${activeSources} trusted, ${activeRules} blocked rules`,
+    });
+
     // Parse & filter outlier prices from webData (e.g. 7-digit SKU numbers)
     const parsedWebPrices = webData
       .map((w, idx) => {
@@ -974,7 +985,7 @@ export async function addBlacklistRule(pattern: string, type: 'DOMAIN' | 'REGEX'
       }
     });
 
-    revalidatePath('/admin/sources');
+    revalidatePath('/admin/preferences');
     return { success: true };
   } catch (error) {
     console.error("Error adding blacklist rule:", error);
@@ -985,7 +996,7 @@ export async function addBlacklistRule(pattern: string, type: 'DOMAIN' | 'REGEX'
 export async function deleteBlacklistRule(id: number) {
   try {
     await prisma.blacklistRule.delete({ where: { id } });
-    revalidatePath('/admin/sources');
+    revalidatePath('/admin/preferences');
     return { success: true };
   } catch (error) {
     return { success: false, error: 'Failed to delete rule' };
@@ -998,7 +1009,7 @@ export async function toggleBlacklistRule(id: number, isActive: boolean) {
       where: { id },
       data: { isActive }
     });
-    revalidatePath('/admin/sources');
+    revalidatePath('/admin/preferences');
     return { success: true };
   } catch (error) {
     return { success: false, error: 'Failed to update rule' };
@@ -1121,7 +1132,7 @@ export async function addTrustedSource(name: string, url: string, category: stri
       } as any,
     });
 
-    revalidatePath('/admin/sources');
+    revalidatePath('/admin/preferences');
     return { success: true };
   } catch (error: any) {
     console.error("Add source error:", error);
@@ -1132,7 +1143,7 @@ export async function addTrustedSource(name: string, url: string, category: stri
 export async function deleteTrustedSource(id: number) {
   try {
     await prisma.trustedSource.delete({ where: { id } });
-    revalidatePath('/admin/sources');
+    revalidatePath('/admin/preferences');
     return { success: true };
   } catch (error: any) {
     return { success: false, error: error.message };
@@ -1145,7 +1156,7 @@ export async function toggleSourceStatus(id: number, isActive: boolean) {
       where: { id },
       data: { isActive },
     });
-    revalidatePath('/admin/sources');
+    revalidatePath('/admin/preferences');
     return { success: true };
   } catch (error: any) {
     return { success: false, error: error.message };
@@ -1206,7 +1217,7 @@ export async function updateTrustedSource(id: number, data: { name?: string, url
       data: updateData,
     });
 
-    revalidatePath('/admin/sources');
+    revalidatePath('/admin/preferences');
     return { success: true };
   } catch (error: any) {
     return { success: false, error: error.message };
@@ -1225,7 +1236,7 @@ export async function updateBlacklistRule(id: number, data: { pattern?: string, 
       data: updateData,
     });
 
-    revalidatePath('/admin/sources');
+    revalidatePath('/admin/preferences');
     return { success: true };
   } catch (error: any) {
     return { success: false, error: error.message };

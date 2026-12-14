@@ -7,9 +7,9 @@ import { Menu, X, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import LogoutButton from "@/components/admin/LogoutButton";
 
-export default function Navbar() {
+export default function Navbar({ isAuthenticated = false }: { isAuthenticated?: boolean }) {
   const pathname = usePathname();
-  const isAdmin = pathname?.startsWith("/admin");
+  const isAdmin = isAuthenticated || (pathname?.startsWith("/admin") && pathname !== "/admin/login");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const publicItems = [
@@ -20,7 +20,7 @@ export default function Navbar() {
   const adminItems = [
     { label: "Dashboard", href: "/admin/dashboard" },
     { label: "Price History", href: "/admin/database" },
-    { label: "Sources", href: "/admin/sources" },
+    { label: "Preferences", href: "/admin/preferences" },
     { label: "Reports", href: "/admin/reports" },
   ];
 

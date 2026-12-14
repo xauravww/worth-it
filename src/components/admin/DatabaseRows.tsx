@@ -52,16 +52,16 @@ export default function DatabaseRows({
     <>
       {visibleEntries.map((entry) => (
         <tr key={entry.id} className="hover:bg-brand-lime/20 transition-colors group">
-          <td className="px-6 py-4">
-            <div className="font-bold text-brand-black uppercase tracking-tight text-sm group-hover:underline decoration-2 underline-offset-4">
+          <td className="px-6 py-4 max-w-xs">
+            <div className="font-bold text-brand-black uppercase tracking-tight text-sm truncate group-hover:underline decoration-2 underline-offset-4">
               {entry.item}
             </div>
             <div className="text-[10px] text-gray-400 font-mono mt-1 uppercase tracking-widest bg-gray-100 inline-block px-1 border border-gray-200">
               {entry.id}
             </div>
           </td>
-          <td className="px-6 py-4">
-            <div className="text-xs font-mono font-bold text-gray-600 uppercase tracking-wide">
+          <td className="px-6 py-4 max-w-[160px]">
+            <div className="text-xs font-mono font-bold text-gray-600 uppercase tracking-wide truncate">
               {entry.location}
             </div>
           </td>
