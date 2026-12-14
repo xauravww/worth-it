@@ -680,20 +680,62 @@ export async function processPriceRequest(query: string, deepSearch: boolean = f
     const item = matchToRemove ? query.replace(matchToRemove, '').replace(locationMatch ? locationMatch[0] : '', '').trim() : query;
 
     // Use item name for cleaner web search context
-    const webData = await getWebMarketPrices(item, deepSearch);
+    let webData = await getWebMarketPrices(item, deepSearch);
+    const hasEnoughPrices = webData.filter((w) => w.price).length >= 2;
+    if (!hasEnoughPrices && !deepSearch) {
+      webData = await getWebMarketPrices(item, true);
+    }
+
+    // Parse & filter outlier prices from webData (e.g. 7-digit SKU numbers)
+    const parsedWebPrices = webData
+      .map((w, idx) => {
+        if (!w.price) return null;
+        const num = Number(String(w.price).replace(/[^0-9.]/g, ""));
+        if (!Number.isFinite(num) || num < 10 || num > 5000000) return null;
+        return { idx, num };
+      })
+      .filter((x): x is { idx: number; num: number } => x !== null);
+
+    let validWebPrices = parsedWebPrices;
+    if (parsedWebPrices.length >= 2) {
+      const sorted = [...parsedWebPrices].sort((a, b) => a.num - b.num);
+      const mid = sorted[Math.floor(sorted.length / 2)].num;
+      // If median is skewed by a huge outlier when only 2 items exist, use the smaller one as anchor
+      const anchor =
+        sorted.length === 2 && sorted[1].num > sorted[0].num * 5
+          ? sorted[0].num
+          : mid;
+      validWebPrices = parsedWebPrices.filter(
+        (p) => p.num <= anchor * 3 && p.num >= anchor / 3
+      );
+    }
+
+    // Strip outlier prices from webData so bogus SKU numbers aren't shown
+    const validIdxSet = new Set(validWebPrices.map((p) => p.idx));
+    webData.forEach((w, idx) => {
+      if (w.price && !validIdxSet.has(idx)) {
+        w.price = undefined;
+      }
+    });
 
     if (extractedPrice === null) {
-      return {
-        symbol: query.toUpperCase(),
-        price: 0,
-        analysis: {
-          expectedPriceRange: "N/A",
-          verdict: "Analysis Pending",
-          confidence: "Low",
-          explanation: "I found some information, but to give you a precise verdict, please tell me what price you are getting for this product."
-        } as AnalysisResult,
-        webData: webData
-      };
+      if (validWebPrices.length > 0) {
+        const sortedNums = validWebPrices.map((p) => p.num).sort((a, b) => a - b);
+        extractedPrice = sortedNums[Math.floor(sortedNums.length / 2)];
+      } else {
+        return {
+          symbol: query.toUpperCase(),
+          price: 0,
+          analysis: {
+            expectedPriceRange: "N/A",
+            verdict: "Analysis Pending",
+            confidence: "Low",
+            explanation:
+              "No clear prices found in quick search. Try Deep Search to scan full store pages.",
+          } as AnalysisResult,
+          webData: webData,
+        };
+      }
     }
 
     targetPrice = extractedPrice;

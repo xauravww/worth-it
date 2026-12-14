@@ -34,7 +34,7 @@ A Next.js AI-powered price transparency engine that helps users verify if they'r
 1. Clone the repository:
    ```bash
    git clone <your-repo-url>
-   cd price-oracle
+   cd worth-it
    ```
 
 2. Install dependencies:

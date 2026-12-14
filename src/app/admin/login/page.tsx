@@ -48,7 +48,7 @@ export default function AdminLogin() {
               <Zap className="w-6 h-6 fill-white" />
             </div>
             <div>
-              <h1 className="font-doto font-bold text-xl uppercase tracking-tighter leading-none">PriceOracle<span className="text-black">.</span></h1>
+              <h1 className="font-doto font-bold text-xl uppercase tracking-tighter leading-none">WorthIt<span className="text-black">.</span></h1>
               <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mt-1">Restricted Access</p>
             </div>
           </div>

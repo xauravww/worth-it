@@ -35,7 +35,7 @@ async function testInstance(baseUrl) {
         const req = protocol.get(url, {
             timeout: 10000,
             headers: {
-                'User-Agent': 'Mozilla/5.0 (compatible; PriceOracle/1.0)',
+                'User-Agent': 'Mozilla/5.0 (compatible; WorthIt/1.0)',
                 'Accept': 'application/json',
             }
         }, (res) => {

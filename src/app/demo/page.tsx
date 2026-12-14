@@ -4,14 +4,10 @@ import { useState, useEffect, Suspense, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { AIInput } from "@/components/ui/ai-input";
 import { CreativeLoader } from "@/components/ui/creative-loader";
-import { processPriceRequest } from "@/lib/actions";
+import { processPriceRequest, reportUnparsedUrl } from "@/lib/actions";
 import {
-  BarChart3,
-  Layers,
   CheckCircle2,
-  Calendar,
   ExternalLink,
-  ArrowRight,
   User,
   MapPin,
   Clock,
@@ -19,9 +15,8 @@ import {
   Zap,
   Terminal,
   Globe,
-  Search
+  Search,
 } from "lucide-react";
-import { reportUnparsedUrl } from "@/lib/actions";
 import { toast, Toaster } from "react-hot-toast";
 
 interface WebSearchResult {
@@ -44,7 +39,12 @@ interface PriceEntry {
 
 interface AnalysisResult {
   expectedPriceRange: string;
-  verdict: "Likely Underpriced" | "Fair Deal" | "Slightly High" | "Likely Overpriced" | "Analysis Pending";
+  verdict:
+    | "Likely Underpriced"
+    | "Fair Deal"
+    | "Slightly High"
+    | "Likely Overpriced"
+    | "Analysis Pending";
   confidence: "Low" | "Medium" | "High";
   explanation: string;
 }
@@ -58,7 +58,23 @@ interface PriceResult {
   timestamp?: string;
 }
 
-function PriceOracleContent() {
+const LOADING_MESSAGES = [
+  "Searching live stores...",
+  "Checking recent price drops...",
+  "Comparing across retailers...",
+  "Verifying seller listings...",
+  "Calculating fair market price...",
+  "Preparing your verdict...",
+];
+
+const SUGGESTIONS = [
+  "iPhone 15 128GB in Mumbai",
+  "Sony WH-1000XM5",
+  "MacBook Air M3",
+  "Keychron Q1 Pro",
+];
+
+function WorthItContent() {
   const [result, setResult] = useState<PriceResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [deepSearch, setDeepSearch] = useState(false);
@@ -71,69 +87,34 @@ function PriceOracleContent() {
   const searchParams = useSearchParams();
   const loaderRef = useRef<HTMLDivElement>(null);
 
-  const LOADING_MESSAGES = [
-    "Initializing research agents...",
-    "Scanning distributed market nodes...",
-    "Prioritizing data accuracy over speed...",
-    "Cross-referencing historical pricing...",
-    "Validating merchant credibility...",
-    "Synthesizing market intelligence...",
-    "Preparing final analysis report..."
-  ];
-
   const handleSubmit = async (value: string, forceDeep?: boolean) => {
     if (!value.trim()) return;
 
     setCurrentQuery(value);
-    setShowMoreWeb(false); // Reset on new search
-    setReportedUrls(new Set()); // Reset reported status on new search
-
-    const isDeep = forceDeep !== undefined ? forceDeep : deepSearch;
-    if (forceDeep) setDeepSearch(true);
-
+    setShowMoreWeb(false);
+    setReportedUrls(new Set());
     setLoading(true);
     setElapsedTime(0);
     setLoadingMessageIndex(0);
-    setResult(null); // Clear previous result to avoid confusion
+
+    const startTime = Date.now();
+    const timerInterval = setInterval(() => {
+      setElapsedTime((Date.now() - startTime) / 1000);
+    }, 100);
+
+    const messageInterval = setInterval(() => {
+      setLoadingMessageIndex((prev) => (prev + 1) % LOADING_MESSAGES.length);
+    }, 2500);
+
     try {
-      const data = await processPriceRequest(value, isDeep);
-      setResult(data as unknown as PriceResult);
-    } catch (error) {
-      console.error("Error:", error);
+      const data = await processPriceRequest(value, forceDeep ?? deepSearch);
+      setResult(data as PriceResult);
+    } catch {
+      toast.error("Failed to fetch price data. Please try again.");
     } finally {
+      clearInterval(timerInterval);
+      clearInterval(messageInterval);
       setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    let timer: NodeJS.Timeout;
-    let messageTimer: NodeJS.Timeout;
-
-    if (loading) {
-      if (loaderRef.current) {
-        loaderRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-
-      timer = setInterval(() => {
-        setElapsedTime(prev => prev + 1);
-      }, 1000);
-
-      messageTimer = setInterval(() => {
-        setLoadingMessageIndex(prev => (prev + 1) % LOADING_MESSAGES.length);
-      }, 3500);
-    }
-
-    return () => {
-      clearInterval(timer);
-      clearInterval(messageTimer);
-    };
-  }, [loading]);
-
-  const handleDeepRecheck = () => {
-    if (currentQuery) {
-      handleSubmit(currentQuery, true);
-    } else if (initialValue) {
-      handleSubmit(initialValue, true);
     }
   };
 
@@ -142,7 +123,7 @@ function PriceOracleContent() {
     e.stopPropagation();
     const res = await reportUnparsedUrl(item.url, item.title, currentQuery);
     if (res.success) {
-      setReportedUrls(prev => new Set(prev).add(item.url));
+      setReportedUrls((prev) => new Set(prev).add(item.url));
       toast.success("URL reported for analysis");
     } else {
       toast.error("Failed to report URL");
@@ -157,267 +138,273 @@ function PriceOracleContent() {
   }, [searchParams]);
 
   return (
-    <div className="max-w-5xl w-full mx-auto px-4 pb-32">
-      {/* Explicit Header */}
-      <div className={`transition-all duration-500 ${result ? "mb-8 pt-8" : "mb-16 pt-20"}`}>
-        <div className="inline-flex items-center gap-3 border-2 border-black bg-white px-4 py-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-8">
-          <div className="w-2.5 h-2.5 bg-red-500 rounded-full border border-black animate-pulse"></div>
-          <span className="font-doto font-bold uppercase tracking-widest text-sm">System Ready</span>
-        </div>
-
-        <h1 className="text-5xl md:text-7xl font-doto font-black uppercase tracking-tighter leading-[0.9] mb-6">
-          Price<br /><span className="text-stroke-2 text-transparent">Intelligence</span>
-        </h1>
-
-        {!result && (
-          <p className="text-xl font-medium text-gray-500 border-l-4 border-black pl-6 max-w-2xl leading-relaxed">
-            Execute real-time valuations across Indian marketplaces using vector memory and live web synthesis.
+    <div className="max-w-3xl w-full mx-auto px-4 min-h-[calc(100vh-10rem)] flex flex-col justify-between pb-12">
+      {!result && !loading ? (
+        <div className="flex-1 flex flex-col items-center justify-center py-16 text-center">
+          <p className="text-sm md:text-base font-mono text-gray-500 mb-8 max-w-lg">
+            Ask for any product or paste a link to check its real market price.
           </p>
-        )}
-      </div>
 
-      {/* Input Section */}
-      <div className="mb-20 relative z-10">
-        <div>
-          <AIInput
-            onSubmit={handleSubmit}
-            placeholder="INPUT COMMAND: e.g. iPhone 15 128GB in Mumbai"
-            initialValue={initialValue}
-            // Overriding styles via class names passed to component if needed, 
-            // but the containing div gives the black border effect.
-            className="font-doto font-bold text-lg"
-          />
-        </div>
+          <div className="w-full mb-4">
+            <AIInput
+              onSubmit={handleSubmit}
+              placeholder="Ask WorthIt... e.g. iPhone 15 128GB in Mumbai"
+              initialValue={initialValue}
+              className="font-mono"
+            />
+          </div>
 
-        <div className="flex justify-center mt-6">
-          <button
-            onClick={() => setDeepSearch(!deepSearch)}
-            className={`flex items-center gap-3 px-6 py-3 border-2 border-black transition-all duration-200 uppercase font-bold tracking-widest text-xs ${deepSearch
-              ? "bg-black text-white shadow-[4px_4px_0px_0px_rgba(100,100,100,1)] translate-x-[2px] translate-y-[2px]"
-              : "bg-white text-black hover:bg-gray-100 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px]"
-              }`}
-          >
-            <div className={`w-2 h-2 ${deepSearch ? "bg-emerald-400" : "bg-gray-300"}`}></div>
-            Deep Search: {deepSearch ? "ENABLED" : "DISABLED"}
-          </button>
-        </div>
-      </div>
-
-      {/* Results Display */}
-      {loading && (
-        <div ref={loaderRef} className="border-2 border-black bg-white p-12 text-center shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-          <CreativeLoader />
-
-          <div className="mt-8 space-y-4">
-            <div className="font-doto font-bold text-4xl tabular-nums">
-              {elapsedTime.toFixed(1)}s
-            </div>
-
-            <div className="h-8 relative overflow-hidden">
-              <p key={loadingMessageIndex} className="font-bold uppercase tracking-widest animate-in fade-in slide-in-from-bottom-2 duration-300 absolute inset-0 flex items-center justify-center">
-                {LOADING_MESSAGES[loadingMessageIndex]}
-              </p>
-            </div>
-
-            <p className="text-xs font-medium text-gray-500 max-w-md mx-auto mt-4">
-              We insist on high-fidelity verification which may take a moment.
-            </p>
+          <div className="flex flex-wrap justify-center gap-2 mt-4 mb-6">
+            {SUGGESTIONS.map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => {
+                  setInitialValue(item);
+                  handleSubmit(item);
+                }}
+                className="px-3 py-1.5 bg-white border-2 border-brand-black font-mono text-xs font-bold hover:bg-brand-lime transition-colors shadow-brutal-sm cursor-pointer"
+              >
+                {item}
+              </button>
+            ))}
           </div>
         </div>
-      )}
-
-      {result && !loading && (
-        <div className="animate-in fade-in slide-in-from-bottom-8 duration-700 space-y-12">
-
-          {/* Main Verdict Card */}
-          <div className="bg-white border-4 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] p-0 overflow-hidden relative">
-            <div className="absolute top-0 right-0 p-4 opacity-5">
-              <Zap className="w-64 h-64" />
-            </div>
-
-            <div className="border-b-4 border-black bg-black text-white p-6 flex justify-between items-center">
-              <div className="flex items-center gap-3">
-                <Terminal className="w-6 h-6" />
-                <h2 className="font-doto font-bold text-xl uppercase tracking-widest">Pricing Output</h2>
-              </div>
-              <div className="font-mono text-sm opacity-60">
-                {new Date().toLocaleTimeString()}
+      ) : (
+        <div className="pt-8 space-y-6">
+          {/* User Message Bubble */}
+          {currentQuery && (
+            <div className="flex justify-end">
+              <div className="bg-brand-lime border-2 border-brand-black shadow-brutal-sm px-4 py-3 font-mono text-sm font-bold max-w-md">
+                {currentQuery}
               </div>
             </div>
+          )}
 
-            {result.price > 0 ? (
-              <div className="p-8 md:p-12">
-                <div className="flex flex-col md:flex-row gap-12 items-start">
-                  <div className="flex-1">
-                    <p className="text-sm font-bold uppercase tracking-widest text-gray-500 mb-2">Estimated Market Value</p>
-                    <div className="text-7xl md:text-8xl font-doto font-black tracking-tighter leading-none mb-6">
-                      ₹{result.price.toLocaleString()}
-                    </div>
-
-                    <div className={`inline-flex items-center gap-3 border-2 border-black px-4 py-2 font-bold uppercase tracking-widest text-sm ${result.analysis.verdict.includes("Fair") || result.analysis.verdict.includes("Underpriced")
-                      ? "bg-emerald-400 text-black"
-                      : "bg-amber-400 text-black"
-                      }`}>
-                      <CheckCircle2 className="w-5 h-5" />
-                      {result.analysis.verdict}
-                    </div>
-                  </div>
-
-                  <div className="flex-1 space-y-8 w-full">
-                    <div className="p-6 bg-gray-50 border-2 border-black">
-                      <h4 className="font-bold text-xs uppercase tracking-widest text-gray-400 mb-2">Expert Explanation</h4>
-                      <p className="font-medium leading-relaxed">{result.analysis.explanation}</p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="p-4 border-2 border-black text-center">
-                        <div className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">Confidence</div>
-                        <div className="font-doto font-bold text-2xl">{result.confidenceScore || 98}%</div>
-                      </div>
-                      <div className="p-4 border-2 border-black text-center">
-                        <div className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">Sources</div>
-                        <div className="font-doto font-bold text-2xl">{result.webData?.length || 0}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {!deepSearch && (
-                  <div className="mt-8 pt-8 border-t-2 border-black/10 flex justify-center">
-                    <button
-                      onClick={handleDeepRecheck}
-                      className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:underline decoration-2 underline-offset-4"
-                    >
-                      Request Deep Audit
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </button>
-                  </div>
-                )}
+          {/* Loading State - ChatGPT-style inline thinking */}
+          {loading && (
+            <div ref={loaderRef} className="flex items-start gap-3">
+              <div className="w-8 h-8 bg-brand-lime border-2 border-brand-black flex items-center justify-center font-black text-xs shrink-0 shadow-brutal-sm">
+                W
               </div>
-            ) : (
-              <div className="p-12 text-center bg-amber-50">
-                <div className="w-16 h-16 bg-amber-100 border-2 border-black mx-auto flex items-center justify-center mb-6 rounded-none">
-                  <AlertCircle className="w-8 h-8 text-amber-700" />
-                </div>
-                <h3 className="font-doto font-bold text-2xl uppercase mb-3">Manual Review Required</h3>
-                <p className="max-w-md mx-auto text-gray-600 font-medium">
-                  {typeof result.analysis === 'string' ? result.analysis : result.analysis.explanation}
+              <div className="bg-white border-2 border-brand-black px-5 py-4 shadow-brutal-sm flex items-center gap-3">
+                <span className="w-2.5 h-2.5 bg-brand-black rounded-full animate-ping" />
+                <p
+                  key={loadingMessageIndex}
+                  className="font-mono text-sm font-bold text-brand-black"
+                >
+                  {LOADING_MESSAGES[loadingMessageIndex]}
                 </p>
+                <span className="font-mono text-xs text-gray-400 tabular-nums ml-2">
+                  {elapsedTime.toFixed(1)}s
+                </span>
               </div>
-            )}
-          </div>
+            </div>
+          )}
 
-          {/* Web Data Grid */}
-          {result.webData && result.webData.length > 0 && (
-            <div>
-              <div className="flex items-end gap-4 mb-8">
-                <h3 className="text-3xl font-doto font-bold uppercase tracking-tighter">Live Signals</h3>
-                <div className="h-1 flex-1 bg-black mb-2"></div>
-              </div>
+          {/* Result State */}
+          {result && !loading && (
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-300 space-y-8">
+              <div className="flex items-start gap-3">
+                <div className="w-8 h-8 bg-brand-lime border-2 border-brand-black flex items-center justify-center font-black text-xs shrink-0 shadow-brutal-sm mt-1">
+                  W
+                </div>
 
-              <div className="grid md:grid-cols-2 gap-6">
-                {(showMoreWeb ? result.webData : result.webData.slice(0, 4)).map((item, index) => (
-                  <a
-                    key={index}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block bg-white border-2 border-black p-6 hover:bg-black hover:text-white transition-all duration-200"
-                  >
-                    <div className="flex justify-between items-start gap-4 mb-3">
-                      <h4 className="font-bold text-lg leading-tight group-hover:underline decoration-2 underline-offset-4 line-clamp-2">
-                        {item.title}
-                      </h4>
-                      <ExternalLink className="w-4 h-4 shrink-0 opacity-50 group-hover:opacity-100" />
-                    </div>
+                <div className="flex-1 bg-white border-2 border-brand-black shadow-brutal-lg overflow-hidden">
+                  {result.price > 0 ? (
+                    <>
+                      <div className="relative p-6 md:p-8 bg-brand-sky/30 overflow-hidden flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <span className="absolute -right-4 -bottom-4 text-7xl md:text-8xl font-black italic text-white/60 select-none pointer-events-none -rotate-6">
+                          WORTH-IT
+                        </span>
+                        <div className="relative z-10">
+                          <p className="text-xs font-mono font-bold uppercase tracking-widest text-brand-black/70 mb-1">
+                            Average Market Price
+                          </p>
+                          <div className="text-5xl md:text-6xl font-black tracking-tighter">
+                            ₹{result.price.toLocaleString()}
+                          </div>
+                        </div>
 
-                    <p className="text-sm font-medium text-gray-500 mb-4 line-clamp-2 group-hover:text-gray-400">
-                      {item.body}
-                    </p>
-
-                    <div className="flex items-center justify-between border-t-2 border-black/10 pt-4 group-hover:border-white/20">
-                      <div className="flex items-center gap-2">
-                        <Globe className="w-3 h-3" />
-                        <span className="text-xs font-bold uppercase tracking-widest">{item.source}</span>
+                        <span className="relative z-10 w-fit px-4 py-1.5 bg-brand-lime border-2 border-brand-black font-mono text-xs font-bold uppercase shadow-brutal-sm -rotate-2">
+                          {result.analysis.verdict}
+                        </span>
                       </div>
 
-                      <div className="flex items-center gap-2">
-                        {item.price && (
-                          <span className="bg-emerald-100 text-emerald-900 border border-emerald-300 px-2 py-0.5 text-xs font-bold">
-                            {item.price}
+                      <div className="grid grid-cols-3 border-t-2 border-b-2 border-brand-black bg-brand-gray/40 divide-x-2 divide-brand-black text-center">
+                        <div className="p-3">
+                          <div className="text-[10px] font-mono uppercase text-gray-500 font-bold">
+                            Typical Range
+                          </div>
+                          <div className="font-mono text-xs md:text-sm font-bold mt-0.5">
+                            {result.analysis.expectedPriceRange}
+                          </div>
+                        </div>
+                        <div className="p-3">
+                          <div className="text-[10px] font-mono uppercase text-gray-500 font-bold">
+                            Confidence
+                          </div>
+                          <div className="font-mono text-xs md:text-sm font-bold mt-0.5">
+                            {result.analysis.confidence}
+                          </div>
+                        </div>
+                        <div className="p-3">
+                          <div className="text-[10px] font-mono uppercase text-gray-500 font-bold">
+                            Stores Found
+                          </div>
+                          <div className="font-mono text-xs md:text-sm font-bold mt-0.5">
+                            {result.webData?.length || 0}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 md:p-8">
+                        <p className="text-sm md:text-base leading-relaxed text-brand-black/90">
+                          {result.analysis.explanation}
+                        </p>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="p-6 md:p-8 flex items-center gap-4">
+                      <AlertCircle className="w-8 h-8 shrink-0 text-brand-black" />
+                      <p className="text-sm md:text-base text-gray-700">
+                        {result.analysis.explanation ||
+                          "Could not find a clear price for this product. Try adding a city or model name."}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Web Sources */}
+              {result.webData && result.webData.length > 0 && (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-black uppercase tracking-tight text-xl flex items-center gap-2">
+                      <Globe className="w-5 h-5" />
+                      Store Listings ({result.webData.length})
+                    </h3>
+                    {result.webData.length > 4 && (
+                      <button
+                        type="button"
+                        onClick={() => setShowMoreWeb(!showMoreWeb)}
+                        className="font-mono text-xs font-bold uppercase underline cursor-pointer"
+                      >
+                        {showMoreWeb ? "Show Less" : "Show All"}
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {(showMoreWeb
+                      ? result.webData
+                      : result.webData.slice(0, 4)
+                    ).map((item, idx) => (
+                      <a
+                        key={idx}
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group block bg-white border-2 border-brand-black p-4 shadow-brutal-sm hover:-translate-y-1 hover:shadow-brutal hover:bg-brand-lime/15 transition-all duration-200"
+                      >
+                        <div className="flex justify-between items-start gap-2 mb-2">
+                          <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-brand-gray border border-brand-black">
+                            {item.source}
                           </span>
-                        )}
-                        <button
-                          onClick={(e) => handleReport(e, item)}
-                          className={`text-amber-600 hover:text-amber-800 group-hover:text-amber-300 flex items-center gap-1 ${!item.price ? "text-[10px] font-bold uppercase tracking-wider" : "p-1"}`}
-                          title="Report Incorrect Data"
-                        >
-                          <AlertCircle className="w-3 h-3" />
-                          {!item.price && "Report"}
-                        </button>
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
+                          {item.price && (
+                            <span className="font-mono text-xs font-bold bg-brand-lime px-2 py-0.5 border border-brand-black">
+                              {item.price}
+                            </span>
+                          )}
+                        </div>
+                        <h4 className="font-bold text-sm line-clamp-2 mb-2">
+                          {item.title}
+                        </h4>
+                        <div className="flex items-center justify-between text-xs font-mono text-gray-500">
+                          <span className="flex items-center gap-1">
+                            Visit <ExternalLink className="w-3 h-3" />
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => handleReport(e, item)}
+                            disabled={reportedUrls.has(item.url)}
+                            className="text-[10px] uppercase hover:underline disabled:opacity-50"
+                          >
+                            {reportedUrls.has(item.url) ? "Reported" : "Report"}
+                          </button>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-              {result.webData.length > 4 && !showMoreWeb && (
-                <div className="mt-8 text-center">
-                  <button
-                    onClick={() => setShowMoreWeb(true)}
-                    className="px-8 py-3 border-2 border-black font-bold uppercase tracking-widest hover:bg-black hover:text-white transition-colors"
-                  >
-                    Load All Sources
-                  </button>
+              {/* Similar Price History */}
+              {result.relatedEntries && result.relatedEntries.length > 0 && (
+                <div className="space-y-4">
+                  <h3 className="font-black uppercase tracking-tight text-xl flex items-center gap-2">
+                    <Search className="w-5 h-5" />
+                    Similar Price History
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {result.relatedEntries.map((entry) => (
+                      <div
+                        key={entry.id}
+                        className="bg-white border-2 border-brand-black p-4 shadow-brutal-sm flex justify-between items-center"
+                      >
+                        <div>
+                          <p className="font-bold text-sm">{entry.item}</p>
+                          <p className="font-mono text-xs text-gray-500 flex items-center gap-2 mt-1">
+                            <MapPin className="w-3 h-3" /> {entry.location}
+                            <Clock className="w-3 h-3 ml-1" />{" "}
+                            {new Date(entry.timestamp).toLocaleDateString()}
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <span className="font-mono font-bold text-lg">
+                            ₹{entry.price.toLocaleString()}
+                          </span>
+                          {entry.isTrusted && (
+                            <div className="flex items-center justify-end gap-1 text-[10px] font-mono text-emerald-600 font-bold">
+                              <CheckCircle2 className="w-3 h-3" /> Verified
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
           )}
-
-          {/* Related DB Entries */}
-          {result.relatedEntries && result.relatedEntries.length > 0 && (
-            <div className="border-t-4 border-black pt-12">
-              <h3 className="text-2xl font-doto font-bold uppercase tracking-tighter mb-8">Vector Memory Matches</h3>
-              <div className="grid md:grid-cols-3 gap-6">
-                {result.relatedEntries.map((entry, index) => (
-                  <div key={index} className="bg-gray-100 p-6 border-l-4 border-black">
-                    <div className="flex justify-between items-start mb-2">
-                      <h4 className="font-bold truncate pr-4">{entry.item}</h4>
-                      <span className="font-mono text-xs text-gray-500">{new Date(entry.timestamp).toLocaleDateString()}</span>
-                    </div>
-                    <div className="text-2xl font-doto font-bold text-gray-800 mb-2">₹{entry.price.toLocaleString()}</div>
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400">
-                      <MapPin className="w-3 h-3" /> {entry.location}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
         </div>
-      )
-      }
-    </div >
+      )}
+
+      {(loading || result) && (
+        <div className="sticky bottom-4 z-30 pt-6">
+          <AIInput
+            onSubmit={handleSubmit}
+            placeholder="Ask another product..."
+            className="font-mono"
+          />
+        </div>
+      )}
+    </div>
   );
 }
 
-export default function PriceOracle() {
+export default function WorthIt() {
   return (
-    <main className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white flex flex-col items-center pt-6 lg:pt-10 overflow-x-hidden">
+    <main className="min-h-screen bg-brand-sky/10 text-brand-black font-sans selection:bg-brand-lime selection:text-brand-black flex flex-col items-center pt-6 lg:pt-10 overflow-x-hidden">
       <Toaster position="top-right" />
-      {/* Decorative Grid BG */}
-      <div className="fixed inset-0 pointer-events-none z-0 opacity-[0.03]">
-        <svg className="absolute w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <pattern id="grid" width="4" height="4" patternUnits="userSpaceOnUse">
-            <path d="M 4 0 L 0 0 0 4" fill="none" stroke="currentColor" strokeWidth="0.1" />
-          </pattern>
-          <rect width="100" height="100" fill="url(#grid)" />
-        </svg>
-      </div>
-
-      <Suspense fallback={<div>Loading Interface...</div>}>
-        <PriceOracleContent />
+      <Suspense
+        fallback={
+          <div className="flex-1 flex items-center justify-center p-12 font-mono text-sm uppercase">
+            Loading...
+          </div>
+        }
+      >
+        <WorthItContent />
       </Suspense>
     </main>
   );

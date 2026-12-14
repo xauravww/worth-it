@@ -1,96 +1,127 @@
 "use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import {
-  Search,
-  Home,
-  LayoutDashboard,
-  Settings,
-  Database,
-  History,
-  Globe,
-  FileWarning,
-  LogOut,
-  Terminal,
-  BookOpen
-} from 'lucide-react';
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import LogoutButton from "@/components/admin/LogoutButton";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const isAdmin = pathname?.startsWith('/admin');
+  const isAdmin = pathname?.startsWith("/admin");
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Unified Navigation Items
   const publicItems = [
-    { label: 'Home', icon: Home, href: '/' },
-    { label: 'Demo', icon: Terminal, href: '/demo' },
-    { label: 'Docs', icon: BookOpen, href: '/docs' },
+    { label: "Home", href: "/" },
+    { label: "Privacy", href: "/privacy" },
   ];
 
   const adminItems = [
-    { label: 'Dash', icon: LayoutDashboard, href: '/admin/dashboard' },
-    { label: 'Logs', icon: History, href: '/admin/logs' },
-    { label: 'Data', icon: Database, href: '/admin/database' },
-    { label: 'Sources', icon: Globe, href: '/admin/sources' },
-    { label: 'Reports', icon: FileWarning, href: '/admin/reports' },
+    { label: "Dashboard", href: "/admin/dashboard" },
+    { label: "Logs", href: "/admin/logs" },
+    { label: "Database", href: "/admin/database" },
+    { label: "Sources", href: "/admin/sources" },
+    { label: "Reports", href: "/admin/reports" },
   ];
 
+  const navItems = isAdmin ? adminItems : publicItems;
+
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-[350px] sm:max-w-md md:w-auto md:max-w-4xl px-4">
-      <div className="flex items-center gap-2 p-2 bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-full overflow-x-auto mx-auto w-full md:w-auto justify-between md:justify-start">
+    <>
+      {/* Top Marquee */}
+      <div className="bg-brand-lime text-brand-black overflow-hidden py-2 whitespace-nowrap relative border-b-2 border-brand-black z-50">
+        <div className="inline-block animate-marquee-left font-bold uppercase tracking-wider text-sm md:text-base">
+          <span className="mx-4">+++ LIVE MARKET DATA +++ REAL-TIME PRICE INTELLIGENCE</span>
+          <span className="mx-4">+++ INSTANT PRICE CHECKER +++ CHECK IF IT&apos;S WORTH-IT</span>
+          <span className="mx-4">+++ LIVE MARKET DATA +++ REAL-TIME PRICE INTELLIGENCE</span>
+          <span className="mx-4">+++ INSTANT PRICE CHECKER +++ CHECK IF IT&apos;S WORTH-IT</span>
+          <span className="mx-4">+++ LIVE MARKET DATA +++ REAL-TIME PRICE INTELLIGENCE</span>
+          <span className="mx-4">+++ INSTANT PRICE CHECKER +++ CHECK IF IT&apos;S WORTH-IT</span>
+        </div>
+      </div>
 
-        {/* Brand / Home Trigger */}
-        <Link
-          href="/"
-          className="flex items-center justify-center w-10 h-10 bg-black text-white rounded-full hover:scale-105 transition-transform shrink-0"
-        >
-          <Search className="w-5 h-5" />
-        </Link>
+      {/* Sticky Header */}
+      <header className="sticky top-0 z-40 bg-brand-white border-b-2 border-brand-black">
+        <nav className="max-w-[1920px] mx-auto flex justify-between items-center h-16 pl-6 pr-2 md:pr-0">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-brand-black rounded-full flex items-center justify-center text-brand-white">
+              <Star className="w-4 h-4 fill-white" />
+            </div>
+            <span className="text-2xl font-black tracking-tighter uppercase italic">
+              WORTH-IT
+            </span>
+          </Link>
 
-        <div className="w-0.5 h-6 bg-black/10 mx-1 shrink-0"></div>
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center h-full">
+            {navItems.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "h-full flex items-center px-6 border-l-2 border-brand-black font-bold text-sm uppercase transition-colors",
+                    isActive
+                      ? "bg-brand-lime text-brand-black"
+                      : "hover:bg-brand-lime text-brand-black"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
 
-        {/* Dynamic Navigation Items */}
-        <div className="flex items-center gap-1">
-          {(isAdmin ? adminItems : publicItems).map((item) => {
-            const isActive = pathname === item.href;
-            return (
+            {isAdmin ? (
+              <div className="h-full flex items-center px-6 border-l-2 border-brand-black bg-brand-black text-brand-white">
+                <LogoutButton className="!p-0 !border-0 !bg-transparent !text-brand-lime hover:!text-white font-bold text-sm uppercase" />
+              </div>
+            ) : (
+              <Link
+                href="/demo"
+                className="h-full flex items-center bg-brand-black text-brand-white px-8 font-bold text-sm uppercase hover:bg-brand-lime hover:text-brand-black transition-colors border-l-2 border-brand-black"
+              >
+                Start Check
+              </Link>
+            )}
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="md:hidden p-4"
+            aria-label="Toggle Menu"
+          >
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </nav>
+
+        {/* Mobile Menu */}
+        {mobileOpen && (
+          <div className="md:hidden bg-brand-white border-b-2 border-brand-black absolute w-full left-0 top-16 shadow-brutal-lg z-40">
+            {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={cn(
-                  "flex items-center gap-2 px-4 py-2 rounded-full border-2 transition-all whitespace-nowrap",
-                  isActive
-                    ? "bg-black text-white border-black"
-                    : "bg-transparent text-gray-500 border-transparent hover:border-black hover:text-black hover:bg-gray-50"
-                )}
+                onClick={() => setMobileOpen(false)}
+                className="block p-4 border-t border-brand-gray font-bold uppercase hover:bg-brand-lime"
               >
-                <item.icon className="w-4 h-4" />
-                <span className="text-xs font-bold uppercase tracking-wider hidden sm:inline-block">
-                  {item.label}
-                </span>
+                {item.label}
               </Link>
-            );
-          })}
-        </div>
-
-        {/* Admin Context Switcher / Login Link */}
-        <div className="w-0.5 h-6 bg-black/10 mx-1 shrink-0"></div>
-
-        {isAdmin ? (
-          <LogoutButton className="!p-0 !border-0 !bg-transparent !text-red-500 hover:!bg-red-50 hover:!text-red-600 w-10 h-10 rounded-full flex items-center justify-center" />
-        ) : (
-          <Link
-            href="/admin/dashboard"
-            className="flex items-center justify-center w-10 h-10 rounded-full text-gray-400 hover:text-black hover:bg-gray-50 transition-colors shrink-0"
-            title="Admin Access"
-          >
-            <Settings className="w-5 h-5" />
-          </Link>
+            ))}
+            <Link
+              href="/demo"
+              onClick={() => setMobileOpen(false)}
+              className="block p-4 border-t-2 border-brand-black bg-brand-black text-brand-white font-bold uppercase text-center hover:bg-brand-lime hover:text-brand-black"
+            >
+              Start Check
+            </Link>
+          </div>
         )}
-
-      </div>
-    </div>
+      </header>
+    </>
   );
 }
