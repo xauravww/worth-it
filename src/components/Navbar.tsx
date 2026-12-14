@@ -14,6 +14,7 @@ export default function Navbar({ isAuthenticated = false }: { isAuthenticated?: 
 
   const publicItems = [
     { label: "Home", href: "/" },
+    { label: "Salary", href: "/salary" },
     { label: "Trending", href: "/trending" },
     { label: "Privacy", href: "/privacy" },
   ];

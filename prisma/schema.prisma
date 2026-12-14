@@ -84,3 +84,18 @@ model BlacklistRule {
 
   @@map("blacklist_rules")
 }
+
+model SalaryEntry {
+  id            String   @id @default(uuid())
+  role          String
+  location      String
+  experienceYrs Float    @default(0) @map("experience_yrs")
+  ctcLpa        Float    @map("ctc_lpa")
+  company       String?
+  source        String   @default("user")
+  timestamp     DateTime @default(now())
+
+  @@index([role])
+  @@index([timestamp])
+  @@map("salary_entries")
+}
