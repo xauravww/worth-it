@@ -42,7 +42,7 @@ export default function Pagination({ totalPages, currentPage }: PaginationProps)
             <Link
               key={page}
               href={createPageURL(page)}
-              className={`w-12 h-12 flex items-center justify-center font-bold font-doto text-sm transition-all border-2 border-black ${isCurrent
+              className={`w-12 h-12 flex items-center justify-center font-bold font-black text-sm transition-all border-2 border-black ${isCurrent
                   ? "bg-black text-white"
                   : "bg-white text-black hover:bg-gray-100"
                 }`}

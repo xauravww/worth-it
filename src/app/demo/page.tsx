@@ -134,7 +134,9 @@ function WorthItContent() {
     const query = searchParams.get("q");
     if (query) {
       setInitialValue(query);
+      handleSubmit(query);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
   return (
@@ -148,7 +150,7 @@ function WorthItContent() {
           <div className="w-full mb-4">
             <AIInput
               onSubmit={handleSubmit}
-              placeholder="Ask WorthIt... e.g. iPhone 15 128GB in Mumbai"
+              placeholder="Ask Worth-It... e.g. iPhone 15 128GB in Mumbai"
               initialValue={initialValue}
               className="font-mono"
             />

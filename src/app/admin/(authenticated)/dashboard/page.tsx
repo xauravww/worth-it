@@ -19,13 +19,9 @@ export default async function DashboardPage() {
     <div className="max-w-7xl mx-auto">
       <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b-4 border-black pb-8">
         <div>
-          <h1 className="text-5xl md:text-6xl font-doto font-black uppercase tracking-tighter leading-none mb-4">
-            System<br />Status
+          <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none">
+            Dashboard
           </h1>
-          <div className="flex items-center gap-2">
-            <div className="w-3 h-3 bg-emerald-500 animate-pulse border border-black"></div>
-            <p className="font-bold text-sm uppercase tracking-widest text-gray-500">Operational</p>
-          </div>
         </div>
         <div className="flex gap-4">
           <a
@@ -48,7 +44,7 @@ export default async function DashboardPage() {
             <span className="font-mono text-xs font-bold text-blue-600">+12% / wk</span>
           </div>
           <p className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-2">Total Operations</p>
-          <p className="text-5xl font-doto font-bold text-black">{stats.totalQueries}</p>
+          <p className="text-5xl font-black font-bold text-black">{stats.totalQueries}</p>
         </div>
 
         <div className="bg-white p-8 border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:bg-emerald-50 transition-colors group">
@@ -59,7 +55,7 @@ export default async function DashboardPage() {
             <span className="font-mono text-xs font-bold text-emerald-600">Stable</span>
           </div>
           <p className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-2">Success Rate</p>
-          <p className="text-5xl font-doto font-bold text-black">{stats.successRate}%</p>
+          <p className="text-5xl font-black font-bold text-black">{stats.successRate}%</p>
         </div>
 
         <div className="bg-white p-8 border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:bg-amber-50 transition-colors group">
@@ -73,7 +69,7 @@ export default async function DashboardPage() {
             </div>
           </div>
           <p className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-2">Avg Latency</p>
-          <p className="text-5xl font-doto font-bold text-black">{stats.avgResponseTime}<span className="text-xl ml-1 font-sans text-gray-400">ms</span></p>
+          <p className="text-5xl font-black font-bold text-black">{stats.avgResponseTime}<span className="text-xl ml-1 font-sans text-gray-400">ms</span></p>
         </div>
       </div>
 

@@ -300,7 +300,7 @@ export default function SourcesPage() {
         <TabsContent value="sources">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div className="flex flex-col gap-4">
-              <h2 className="text-3xl font-doto font-black uppercase tracking-tighter">Trusted<br /><span className="text-emerald-600">Sources</span>.</h2>
+              <h2 className="text-3xl font-black font-black uppercase tracking-tighter">Trusted<br /><span className="text-emerald-600">Sources</span>.</h2>
               <p className="text-gray-500 font-bold uppercase tracking-widest text-xs border-l-4 border-black pl-4">
                 Manage verified marketplaces used by the Price Engine.
               </p>
@@ -315,7 +315,7 @@ export default function SourcesPage() {
               </DialogTrigger>
               <DialogContent className="sm:max-w-[500px] border-4 border-black rounded-none shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] p-8">
                 <DialogHeader>
-                  <DialogTitle className="font-doto font-black text-2xl uppercase tracking-tighter mb-2">
+                  <DialogTitle className="font-black font-black text-2xl uppercase tracking-tighter mb-2">
                     {editingSourceId ? "Edit Source" : "Add New Source"}
                   </DialogTitle>
                   <DialogDescription className="text-gray-600 font-bold uppercase tracking-widest text-xs">
@@ -418,7 +418,7 @@ export default function SourcesPage() {
                   <div className="inline-flex p-4 border-2 border-black bg-white mb-6">
                     <AlertCircle className="w-8 h-8 text-black" />
                   </div>
-                  <p className="font-doto font-bold text-xl uppercase mb-2">Index Empty</p>
+                  <p className="font-black font-bold text-xl uppercase mb-2">Index Empty</p>
                   <p className="text-xs font-bold uppercase text-gray-400 tracking-widest">Add your first source to get started.</p>
                 </div>
               ) : (
@@ -435,7 +435,7 @@ export default function SourcesPage() {
                           </div>
                           <div className="min-w-0 flex-1 space-y-2">
                             <div className="flex flex-wrap items-center gap-3">
-                              <h4 className="font-doto font-bold text-xl uppercase tracking-tight truncate">{source.name}</h4>
+                              <h4 className="font-black font-bold text-xl uppercase tracking-tight truncate">{source.name}</h4>
                               <span className="px-2 py-1 text-[10px] font-bold uppercase tracking-widest h-auto border border-black bg-yellow-300 text-black">{source.category}</span>
                             </div>
                             <p className="text-sm font-mono text-gray-500 flex items-center gap-2 truncate">
@@ -533,7 +533,7 @@ export default function SourcesPage() {
         <TabsContent value="blacklist">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div className="flex flex-col gap-4">
-              <h2 className="text-3xl font-doto font-black uppercase tracking-tighter">Blacklist<br /><span className="text-red-600">Rules</span>.</h2>
+              <h2 className="text-3xl font-black font-black uppercase tracking-tighter">Blacklist<br /><span className="text-red-600">Rules</span>.</h2>
               <p className="text-gray-500 font-bold uppercase tracking-widest text-xs border-l-4 border-red-500 pl-4">
                 Block domains or regular expressions from search results.
               </p>
@@ -548,7 +548,7 @@ export default function SourcesPage() {
               </DialogTrigger>
               <DialogContent className="sm:max-w-[500px] border-4 border-black rounded-none shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] p-8">
                 <DialogHeader>
-                  <DialogTitle className="font-doto font-black text-2xl uppercase tracking-tighter mb-2">
+                  <DialogTitle className="font-black font-black text-2xl uppercase tracking-tighter mb-2">
                     {editingRuleId ? "Edit Filter Rule" : "Create Filter Rule"}
                   </DialogTitle>
                   <DialogDescription className="text-gray-600 font-bold uppercase tracking-widest text-xs">
@@ -639,7 +639,7 @@ export default function SourcesPage() {
                   <div className="inline-flex p-4 border-2 border-black bg-white mb-6">
                     <ShieldCheck className="w-8 h-8 text-black" />
                   </div>
-                  <p className="font-doto font-bold text-xl uppercase mb-2">No Rules Active</p>
+                  <p className="font-black font-bold text-xl uppercase mb-2">No Rules Active</p>
                   <p className="text-xs font-bold uppercase text-gray-400 tracking-widest">All search results are currently permitted.</p>
                 </div>
               ) : (

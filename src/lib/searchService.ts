@@ -168,6 +168,34 @@ async function searchWithDuckDuckGo(query: string): Promise<SearchResult[]> {
 export async function performWebSearch(query: string): Promise<SearchResult[]> {
   const errors: string[] = [];
 
+  // Try local SearXNG first if configured (free, unlimited, fast JSON)
+  const searxngUrl = process.env.SEARXNG_URL;
+  if (searxngUrl) {
+    try {
+      const res = await fetch(
+        `${searxngUrl}/search?q=${encodeURIComponent(query)}&format=json`,
+        { signal: AbortSignal.timeout(5000) }
+      );
+      if (res.ok) {
+        const data = await res.json();
+        const results: SearchResult[] = (data.results || [])
+          .slice(0, 10)
+          .map((r: any) => ({
+            title: r.title || "",
+            body: r.content || "",
+            href: r.url || "",
+          }))
+          .filter((r: SearchResult) => r.href);
+        if (results.length > 0) {
+          console.log(`[Search] ✅ SearXNG returned ${results.length} results`);
+          return results;
+        }
+      }
+    } catch (error: any) {
+      errors.push(`SearXNG: ${error.message || String(error)}`);
+    }
+  }
+
   // Try DuckDuckGo first (free, unlimited but may get blocked)
   try {
     console.log('[Search] Attempting DuckDuckGo...');

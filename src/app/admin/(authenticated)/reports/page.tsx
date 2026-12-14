@@ -68,14 +68,14 @@ export default function ReportsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-12 border-b-4 border-black pb-8">
         <div>
-          <h1 className="text-3xl md:text-6xl font-doto font-black uppercase tracking-tighter leading-[0.9] mb-4">
+          <h1 className="text-3xl md:text-6xl font-black font-black uppercase tracking-tighter leading-[0.9] mb-4">
             Reported<br />Issues
           </h1>
           <p className="text-lg font-medium text-gray-500 max-w-xl border-l-4 border-black pl-4">
             User-flagged URLs where price extraction failed. Review and resolve to improve engine accuracy.
           </p>
         </div>
-        <div className="bg-black text-white px-6 py-3 font-doto font-bold text-xl uppercase tracking-widest">
+        <div className="bg-black text-white px-6 py-3 font-black font-bold text-xl uppercase tracking-widest">
           {reports.length} <span className="text-gray-500 text-sm normal-case font-sans font-medium">Pending Review</span>
         </div>
       </div>
@@ -93,7 +93,7 @@ export default function ReportsPage() {
               <FileWarning className="w-10 h-10 text-emerald-900" />
             </div>
             <div className="text-center">
-              <h3 className="font-doto font-bold text-2xl uppercase mb-2">System Clear</h3>
+              <h3 className="font-black font-bold text-2xl uppercase mb-2">System Clear</h3>
               <p className="text-gray-500">No missing price reports found.</p>
             </div>
           </div>
@@ -108,8 +108,8 @@ export default function ReportsPage() {
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                     <div className="space-y-3 min-w-0 flex-1 w-full">
                       <div className="flex items-center gap-3">
-                        <span className="font-doto font-bold text-sm text-gray-400 group-hover:text-gray-600">#{report.id}</span>
-                        <h4 className="font-bold text-lg truncate font-doto uppercase tracking-tight flex-1 min-w-0">{report.title || 'Untitled Source'}</h4>
+                        <span className="font-black font-bold text-sm text-gray-400 group-hover:text-gray-600">#{report.id}</span>
+                        <h4 className="font-bold text-lg truncate font-black uppercase tracking-tight flex-1 min-w-0">{report.title || 'Untitled Source'}</h4>
                         <div className="px-2 py-0.5 border border-black text-[10px] font-bold uppercase tracking-wider bg-yellow-300 text-black group-hover:bg-white group-hover:border-white shrink-0">
                           {report.status}
                         </div>
@@ -185,7 +185,7 @@ export default function ReportsPage() {
       <Dialog open={deleteId !== null} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="border-4 border-black p-0 overflow-hidden gap-0 bg-white sm:rounded-none max-w-md shadow-[16px_16px_0px_0px_rgba(0,0,0,1)]">
           <DialogHeader className="p-8 bg-black text-white">
-            <DialogTitle className="font-doto font-bold text-2xl uppercase tracking-widest flex items-center gap-3">
+            <DialogTitle className="font-black font-bold text-2xl uppercase tracking-widest flex items-center gap-3">
               <AlertTriangle className="w-8 h-8 text-yellow-400" />
               Delete Report?
             </DialogTitle>

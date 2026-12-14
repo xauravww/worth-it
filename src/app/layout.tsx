@@ -30,11 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap" rel="stylesheet" />
-      </head>
+      <head />
       <body
         className={`${publicSans.variable} ${spaceMono.variable} font-sans text-brand-black bg-brand-white overflow-x-hidden antialiased min-h-screen flex flex-col`}
       >
@@ -81,7 +77,7 @@ export default function RootLayout({
                 </span>
               </div>
               <p className="text-sm text-gray-400 font-mono">
-                © 2026 WorthIt Inc.
+                © 2026 Worth-It Inc.
                 <br />
                 Brutal price accuracy.
               </p>

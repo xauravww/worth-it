@@ -91,7 +91,7 @@ export function Error404({
                 </div>
 
                 <div className="text-center max-w-2xl">
-                    <h1 className="text-4xl md:text-5xl font-doto mb-6 text-balance leading-tight">{heading}</h1>
+                    <h1 className="text-4xl md:text-5xl font-black mb-6 text-balance leading-tight">{heading}</h1>
                     <p className="text-muted-foreground text-base md:text-lg mb-10 font-sans">{subtext}</p>
                     <Button asChild className="rounded-lg px-6 py-3 font-sans">
                         <Link href={backButtonHref} className="flex items-center gap-2">

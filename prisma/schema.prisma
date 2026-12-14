@@ -43,6 +43,7 @@ model Log {
   timestamp     DateTime @default(now())
   status        String?
   responseTime  Int?     @map("response_time")
+  journey       Json?
 
   @@index([timestamp])
   @@map("logs")

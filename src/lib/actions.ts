@@ -121,8 +121,9 @@ function parseAIResponse<T>(content: string): T {
     return JSON.parse(content) as T;
   } catch (e) {
     // 2. Try to find JSON within markdown code blocks or just between braces
-    const jsonMatch = content.match(/```json\n([\s\S]*?)\n```/) ||
-      content.match(/```([\s\S]*?)```/) ||
+    const jsonMatch = content.match(/```json\s*([\s\S]*?)\s*```/) ||
+      content.match(/```\s*([\s\S]*?)\s*```/) ||
+      content.match(/(\[[\s\S]*\])/) ||
       content.match(/(\{[\s\S]*\})/);
 
     if (jsonMatch && jsonMatch[1]) {
@@ -426,7 +427,7 @@ async function getWebMarketPrices(query: string, deepSearch: boolean = false): P
         const isHighValue = highValueDomains.some(d => r.source.toLowerCase().includes(d));
 
         // REACH NEAR 100%: If we miss a price, try a quick fetch for ANY result or suggested link
-        if (!price || price.length < 7) {
+        if (deepSearch && (!price || price.length < 7)) {
           try {
             const targetUrl = (suggestedUrl && suggestedUrl.startsWith('http')) ? suggestedUrl : r.url;
 
@@ -680,11 +681,11 @@ export async function processPriceRequest(query: string, deepSearch: boolean = f
     const item = matchToRemove ? query.replace(matchToRemove, '').replace(locationMatch ? locationMatch[0] : '', '').trim() : query;
 
     // Use item name for cleaner web search context
-    let webData = await getWebMarketPrices(item, deepSearch);
-    const hasEnoughPrices = webData.filter((w) => w.price).length >= 2;
-    if (!hasEnoughPrices && !deepSearch) {
-      webData = await getWebMarketPrices(item, true);
-    }
+    const journey: { step: string; durationMs: number; detail?: string }[] = [];
+    const tSearch = Date.now();
+    const searchQuery = /price/i.test(item) ? item : `${item} price in India ₹`;
+    const webData = await getWebMarketPrices(searchQuery, false);
+    journey.push({ step: "web_search", durationMs: Date.now() - tSearch, detail: `${webData.length} results` });
 
     // Parse & filter outlier prices from webData (e.g. 7-digit SKU numbers)
     const parsedWebPrices = webData
@@ -718,6 +719,11 @@ export async function processPriceRequest(query: string, deepSearch: boolean = f
       }
     });
 
+    // Sort so listings with a price appear first, and hide blank-price cards when >= 2 priced listings exist
+    webData.sort((a, b) => (b.price ? 1 : 0) - (a.price ? 1 : 0));
+    const pricedOnly = webData.filter((w) => w.price);
+    const finalWebData = pricedOnly.length >= 2 ? pricedOnly : webData;
+
     if (extractedPrice === null) {
       if (validWebPrices.length > 0) {
         const sortedNums = validWebPrices.map((p) => p.num).sort((a, b) => a - b);
@@ -733,7 +739,7 @@ export async function processPriceRequest(query: string, deepSearch: boolean = f
             explanation:
               "No clear prices found in quick search. Try Deep Search to scan full store pages.",
           } as AnalysisResult,
-          webData: webData,
+          webData: finalWebData,
         };
       }
     }
@@ -750,7 +756,9 @@ export async function processPriceRequest(query: string, deepSearch: boolean = f
       });
     }
 
+    const tLlm = Date.now();
     const analysis = await getExpertOpinionAction(item, targetPrice, history, webData);
+    journey.push({ step: "llm_analysis", durationMs: Date.now() - tLlm, detail: analysis.verdict });
 
     const responseTime = Date.now() - startTime;
 
@@ -761,6 +769,7 @@ export async function processPriceRequest(query: string, deepSearch: boolean = f
         deepSearch,
         status: 'success',
         responseTime,
+        journey,
       },
     });
 
@@ -788,7 +797,7 @@ export async function processPriceRequest(query: string, deepSearch: boolean = f
       symbol: query.toUpperCase(),
       price: targetPrice,
       analysis: analysis,
-      webData: webData,
+      webData: finalWebData,
       confidenceScore: confidenceScore,
       relatedEntries: safeHistory
     };

@@ -19,8 +19,7 @@ export default function Navbar() {
 
   const adminItems = [
     { label: "Dashboard", href: "/admin/dashboard" },
-    { label: "Logs", href: "/admin/logs" },
-    { label: "Database", href: "/admin/database" },
+    { label: "Price History", href: "/admin/database" },
     { label: "Sources", href: "/admin/sources" },
     { label: "Reports", href: "/admin/reports" },
   ];

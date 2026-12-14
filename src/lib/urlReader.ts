@@ -28,6 +28,10 @@ async function retryWithBackoff<T>(fn: () => Promise<T>, maxRetries = 3, baseDel
                 throw error;
             }
 
+            const msg = error instanceof Error ? error.message : String(error);
+            if (/404|403|410|ENOTFOUND/.test(msg)) {
+                throw error;
+            }
             const delay = baseDelay * Math.pow(2, attempt) + Math.random() * 1000;
             console.log(`[Reader] Attempt ${attempt + 1} failed, retrying in ${Math.round(delay)}ms...`);
             await new Promise(resolve => setTimeout(resolve, delay));

@@ -52,7 +52,12 @@ export default function LandingPage() {
 
   const handleQuickCheck = (e: React.FormEvent) => {
     e.preventDefault();
-    const query = productQuery.trim();
+    const parts = [
+      productQuery.trim(),
+      targetPrice.trim() ? `at ${targetPrice.trim()}` : "",
+      notes.trim(),
+    ].filter(Boolean);
+    const query = parts.join(" ");
     if (query) {
       router.push(`/demo?q=${encodeURIComponent(query)}`);
     } else {
@@ -193,7 +198,7 @@ export default function LandingPage() {
             {/* Floating text bubbles */}
             <div className="absolute top-10 left-10 bg-white border-2 border-brand-black p-3 max-w-[210px] shadow-brutal rotate-[-2deg] hidden md:block">
               <p className="text-xs font-mono">
-                WorthIt™: checks live stores &amp; price history to spot fake discounts in seconds.
+                Worth-It™: checks live stores &amp; price history to spot fake discounts in seconds.
               </p>
             </div>
             <div className="absolute bottom-16 right-10 bg-white border-2 border-brand-black p-3 max-w-[210px] shadow-brutal rotate-[3deg] hidden md:block">
@@ -381,7 +386,7 @@ export default function LandingPage() {
               Stay Tuned <br /> To Market <br /> Drops &amp; Alerts
             </h2>
             <p className="text-sm md:text-base font-mono leading-relaxed max-w-md">
-              Retailers inflate MSRPs before every sale. WorthIt aggregates
+              Retailers inflate MSRPs before every sale. Worth-It aggregates
               real-time web context and crowdsourced memory to expose the
               mathematical truth behind every price tag.
             </p>
