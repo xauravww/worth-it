@@ -10,37 +10,53 @@ const TRENDING_CHECKS = [
     badge: "Hot",
     badgeStyle: "bg-brand-lime text-brand-black border-brand-black",
     title: "React Developer 3 yrs",
-    subtitle: "Frontend / Bengaluru",
+    role: "React Developer",
+    meta: "3 yrs / Frontend / Bengaluru",
     price: "₹16.5 LPA",
-    image:
-      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
+    rangeLabel: "13-22 LPA",
+    barLeft: 26,
+    barWidth: 50,
+    medianPos: 48,
+    skills: ["React", "Next.js", "TypeScript"],
   },
   {
     badge: null,
     badgeStyle: "",
     title: "Product Manager 5 yrs",
-    subtitle: "Product / Mumbai",
+    role: "Product Manager",
+    meta: "5 yrs / Product / Mumbai",
     price: "₹28 LPA",
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop",
+    rangeLabel: "22-36 LPA",
+    barLeft: 32,
+    barWidth: 46,
+    medianPos: 54,
+    skills: ["Strategy", "SQL", "Analytics"],
   },
   {
     badge: "New",
-    badgeStyle: "bg-brand-black text-brand-lime border-brand-white",
+    badgeStyle: "bg-brand-black text-brand-lime border-brand-black",
     title: "Backend Engineer 2 yrs",
-    subtitle: "Node & Go / Gurugram",
+    role: "Backend Engineer",
+    meta: "2 yrs / Node & Go / Gurugram",
     price: "₹18 LPA",
-    image:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop",
+    rangeLabel: "14-24 LPA",
+    barLeft: 24,
+    barWidth: 48,
+    medianPos: 45,
+    skills: ["Node.js", "Go", "PostgreSQL"],
   },
   {
     badge: null,
     badgeStyle: "",
     title: "Data Analyst 1 yr",
-    subtitle: "SQL & Python / Pune",
+    role: "Data Analyst",
+    meta: "1 yr / SQL & Python / Pune",
     price: "₹9.5 LPA",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+    rangeLabel: "7-12 LPA",
+    barLeft: 22,
+    barWidth: 44,
+    medianPos: 46,
+    skills: ["SQL", "Python", "BI"],
   },
 ];
 
@@ -81,18 +97,21 @@ export default function LandingPage() {
 
         <div className="max-w-[1920px] mx-auto grid grid-cols-1 lg:grid-cols-2 min-h-[600px] relative z-10">
           {/* Left: Quick Price Check Form */}
-          <div className="p-8 md:p-16 flex flex-col justify-center lg:border-r-2 border-brand-black bg-white/85 backdrop-blur-sm lg:bg-transparent lg:backdrop-blur-none">
-            <h1 className="text-5xl md:text-7xl font-black leading-[0.9] mb-12 uppercase tracking-tighter">
+          <div className="p-8 md:p-16 flex flex-col justify-center lg:border-r-2 border-brand-black bg-brand-white/95">
+            <span className="inline-flex items-center gap-2 w-fit bg-brand-lime border-2 border-brand-black px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider shadow-brutal-sm mb-6">
+              Thousands of Live ATS Roles
+            </span>
+            <h1 className="text-5xl md:text-7xl font-black leading-[0.94] mb-10 uppercase tracking-tight">
               Check if it&apos;s <br />
               actually{" "}
-              <span className="text-stroke-black text-transparent bg-clip-text bg-brand-black">
+              <span className="inline-block bg-brand-lime px-2 border-2 border-brand-black shadow-brutal-sm mt-1">
                 Worth-It
               </span>
             </h1>
 
-            <form onSubmit={handleQuickCheck} className="space-y-6 max-w-md relative z-20">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
+            <form onSubmit={handleQuickCheck} className="space-y-5 max-w-md relative z-20">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
                   <label className="text-xs font-bold uppercase tracking-wider">
                     Role &amp; Experience
                   </label>
@@ -100,11 +119,11 @@ export default function LandingPage() {
                     type="text"
                     value={productQuery}
                     onChange={(e) => setProductQuery(e.target.value)}
-                    placeholder="REACT DEV 3 YRS"
+                    placeholder="React Dev 3 yrs"
                     className="w-full border-2 border-brand-black p-3 bg-white font-mono text-sm focus:outline-none focus:ring-4 focus:ring-brand-lime"
                   />
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <label className="text-xs font-bold uppercase tracking-wider">
                     Current CTC
                   </label>
@@ -118,339 +137,444 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-wider">
                   City or Skills
                 </label>
-                <textarea
-                  rows={3}
+                <input
+                  type="text"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="IN BENGALURU, NEXT.JS, TYPESCRIPT"
-                  className="w-full border-2 border-brand-black p-3 bg-white font-mono text-sm focus:outline-none focus:ring-4 focus:ring-brand-lime resize-none"
+                  placeholder="Bengaluru, Next.js, TypeScript"
+                  className="w-full border-2 border-brand-black p-3 bg-white font-mono text-sm focus:outline-none focus:ring-4 focus:ring-brand-lime"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-brand-black text-brand-white py-4 font-bold uppercase tracking-widest hover:bg-brand-lime hover:text-brand-black transition-all border-2 border-brand-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm active:translate-x-[4px] active:translate-y-[4px] active:shadow-none flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-brand-black text-brand-white py-4 font-bold uppercase tracking-widest hover:bg-brand-lime hover:text-brand-black transition-all border-2 border-brand-black shadow-[4px_4px_0px_0px_#111111] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_#111111] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none flex items-center justify-center gap-2 cursor-pointer"
               >
                 Check My CTC <Search className="w-4 h-4" />
               </button>
             </form>
           </div>
 
-          {/* Right: Product & Oracle Showcase */}
-          <div className="relative flex items-center justify-center min-h-[420px] bg-brand-sky/30 overflow-hidden">
-            <h2 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[20vw] font-black text-white opacity-40 select-none italic -rotate-12 pointer-events-none whitespace-nowrap">
-              WORTH-IT
-            </h2>
+          {/* Right: Live Sample CTC Verdict Preview */}
+          <div className="relative flex items-center justify-center min-h-[460px] bg-brand-sky/70 p-6 md:p-12 overflow-hidden">
+            <div
+              className="absolute inset-0 opacity-20 pointer-events-none"
+              style={{
+                backgroundImage: "radial-gradient(#111111 1px, transparent 1px)",
+                backgroundSize: "18px 18px",
+              }}
+            />
 
-            <div className="relative w-full max-w-lg mx-auto transform hover:scale-105 transition-transform duration-500 p-6">
-              <img
-                src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1000&auto=format&fit=crop"
-                alt="Tech Workspace"
-                className="w-full h-auto drop-shadow-2xl relative z-10 rotate-[-8deg] block border-2 border-brand-black"
-              />
-
-              {/* Hotspots */}
-              <div className="absolute z-20 group" style={{ left: "28%", top: "38%" }}>
-                <div className="w-8 h-8 bg-brand-lime rounded-full border-2 border-brand-black flex items-center justify-center font-bold cursor-pointer hover:scale-125 transition-transform shadow-md">
-                  1
-                </div>
-                <div className="absolute left-10 top-0 w-48 bg-white border-2 border-brand-black p-2 text-xs font-bold uppercase transition-opacity duration-200 pointer-events-none opacity-0 group-hover:opacity-100">
-                  Live Job Openings
-                </div>
-                <div className="absolute right-full top-1/2 h-0.5 bg-brand-black transition-all duration-200 w-0 group-hover:w-8" />
+            <div className="relative z-10 w-full max-w-md bg-white border-2 border-brand-black shadow-brutal-lg">
+              <div className="flex items-center justify-between px-5 py-3 bg-brand-black text-brand-white border-b-2 border-brand-black">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand-lime">
+                  Sample Benchmark
+                </span>
+                <span className="font-mono text-[10px] uppercase text-gray-300">
+                  Bengaluru / 2026
+                </span>
               </div>
 
-              <div className="absolute z-20 group" style={{ left: "60%", top: "25%" }}>
-                <div className="w-8 h-8 bg-brand-lime rounded-full border-2 border-brand-black flex items-center justify-center font-bold cursor-pointer hover:scale-125 transition-transform shadow-md">
-                  2
+              <div className="p-6 space-y-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="font-black text-xl uppercase leading-tight">
+                      React Developer
+                    </h3>
+                    <p className="font-mono text-xs text-gray-600 mt-1">
+                      3 yrs exp / Frontend / Next.js
+                    </p>
+                  </div>
+                  <span className="shrink-0 bg-brand-lime border-2 border-brand-black px-2.5 py-1 font-mono text-[11px] font-bold uppercase">
+                    Below Band
+                  </span>
                 </div>
-                <div className="absolute left-10 top-0 w-48 bg-white border-2 border-brand-black p-2 text-xs font-bold uppercase transition-opacity duration-200 pointer-events-none opacity-0 group-hover:opacity-100">
-                  CTC Benchmarks
-                </div>
-                <div className="absolute right-full top-1/2 h-0.5 bg-brand-black transition-all duration-200 w-0 group-hover:w-8" />
-              </div>
 
-              <div className="absolute z-20 group" style={{ left: "78%", top: "60%" }}>
-                <div className="w-8 h-8 bg-brand-lime rounded-full border-2 border-brand-black flex items-center justify-center font-bold cursor-pointer hover:scale-125 transition-transform shadow-md">
-                  3
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="border-2 border-brand-black bg-brand-white p-3">
+                    <div className="font-mono text-[10px] uppercase text-gray-500">
+                      Your CTC
+                    </div>
+                    <div className="font-black text-2xl mt-0.5">14 LPA</div>
+                  </div>
+                  <div className="border-2 border-brand-black bg-brand-lime/30 p-3">
+                    <div className="font-mono text-[10px] uppercase text-gray-700">
+                      Fair Range
+                    </div>
+                    <div className="font-black text-2xl mt-0.5">17-24 LPA</div>
+                  </div>
                 </div>
-                <div className="absolute left-10 top-0 w-48 bg-white border-2 border-brand-black p-2 text-xs font-bold uppercase transition-opacity duration-200 pointer-events-none opacity-0 group-hover:opacity-100">
-                  Experience Match
-                </div>
-                <div className="absolute right-full top-1/2 h-0.5 bg-brand-black transition-all duration-200 w-0 group-hover:w-8" />
-              </div>
 
-              <div className="absolute z-20 group" style={{ left: "45%", top: "80%" }}>
-                <div className="w-8 h-8 bg-brand-lime rounded-full border-2 border-brand-black flex items-center justify-center font-bold cursor-pointer hover:scale-125 transition-transform shadow-md">
-                  4
+                <div>
+                  <div className="flex justify-between font-mono text-[10px] uppercase text-gray-500 mb-1.5">
+                    <span>12 LPA</span>
+                    <span className="font-bold text-brand-black">Market Median: 20 LPA</span>
+                    <span>28 LPA</span>
+                  </div>
+                  <div className="relative h-4 w-full bg-brand-gray border-2 border-brand-black">
+                    <div
+                      className="h-full bg-brand-lime border-r-2 border-brand-black"
+                      style={{ marginLeft: "31%", width: "44%" }}
+                    />
+                    <div
+                      className="absolute -top-1.5 w-3 h-6 bg-brand-black border border-white"
+                      style={{ left: "12%" }}
+                      title="Your CTC: 14 LPA"
+                    />
+                  </div>
+                  <p className="font-mono text-xs text-gray-700 mt-2">
+                    Roughly <span className="font-bold text-brand-black">3 to 6 LPA below</span> comparable offers.
+                  </p>
                 </div>
-                <div className="absolute left-10 top-0 w-48 bg-white border-2 border-brand-black p-2 text-xs font-bold uppercase transition-opacity duration-200 pointer-events-none opacity-0 group-hover:opacity-100">
-                  Fair Pay Check
-                </div>
-                <div className="absolute right-full top-1/2 h-0.5 bg-brand-black transition-all duration-200 w-0 group-hover:w-8" />
-              </div>
-            </div>
 
-            {/* Floating text bubbles */}
-            <div className="absolute top-10 left-10 bg-white border-2 border-brand-black p-3 max-w-[210px] shadow-brutal rotate-[-2deg] hidden md:block">
-              <p className="text-xs font-mono">
-                Worth-It™: benchmarks your CTC against live Indian tech openings in seconds.
-              </p>
-            </div>
-            <div className="absolute bottom-16 right-10 bg-white border-2 border-brand-black p-3 max-w-[210px] shadow-brutal rotate-[3deg] hidden md:block">
-              <p className="text-xs font-mono">
-                Anonymized market memory keeps your queries private.
-              </p>
+                <div className="pt-3 border-t-2 border-brand-black/15 space-y-2">
+                  <div className="font-mono text-[10px] font-bold uppercase text-gray-500">
+                    Matching Live Openings
+                  </div>
+                  <Link
+                    href="/jobs"
+                    className="flex items-center justify-between p-2.5 border-2 border-brand-black bg-brand-white hover:bg-brand-lime transition-colors"
+                  >
+                    <div>
+                      <div className="text-xs font-bold uppercase">Frontend Engineer II</div>
+                      <div className="font-mono text-[10px] text-gray-600">Direct ATS / Bengaluru</div>
+                    </div>
+                    <span className="font-mono text-xs font-bold">18-25 LPA</span>
+                  </Link>
+                  <Link
+                    href="/jobs"
+                    className="flex items-center justify-between p-2.5 border-2 border-brand-black bg-brand-white hover:bg-brand-lime transition-colors"
+                  >
+                    <div>
+                      <div className="text-xs font-bold uppercase">React / Next.js Dev</div>
+                      <div className="font-mono text-[10px] text-gray-600">Direct ATS / Remote</div>
+                    </div>
+                    <span className="font-mono text-xs font-bold">16-22 LPA</span>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 2: Trending Checks Grid */}
-      <section className="py-24 px-6 border-b-2 border-brand-black bg-brand-gray/30">
-        <div className="max-w-[1920px] mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
-            <h2 className="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-none">
-              Popular <br />
-              <span className="text-brand-lime bg-brand-black px-4 inline-block transform -rotate-2">
-                Roles
+      {/* Section 2: Popular Roles Benchmark Grid */}
+      <section className="py-20 md:py-24 px-6 border-b-2 border-brand-black bg-brand-gray/45">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-5">
+            <div>
+              <span className="inline-block bg-brand-white border-2 border-brand-black px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider shadow-brutal-sm mb-4">
+                Benchmarks
               </span>
-            </h2>
-            <div className="flex items-center gap-4">
-              <p className="font-mono text-sm max-w-xs text-right hidden md:block">
-                Most checked tech roles right now. <br />
-                Real-time CTC benchmarks across India.
+              <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight leading-none">
+                Popular{" "}
+                <span className="inline-block bg-brand-lime px-2.5 border-2 border-brand-black shadow-brutal-sm">
+                  Roles
+                </span>
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <p className="font-mono text-xs md:text-sm text-gray-600 max-w-xs md:text-right">
+                Most checked Indian tech roles. Compare median pay before you apply or negotiate.
               </p>
               <Link
                 href="/jobs"
-                className="bg-brand-white border-2 border-brand-black px-6 py-3 font-bold uppercase text-sm hover:bg-brand-lime transition-colors shadow-brutal"
+                className="bg-brand-white border-2 border-brand-black px-5 py-3 font-bold uppercase text-xs tracking-wider hover:bg-brand-lime transition-colors shadow-brutal-sm whitespace-nowrap"
               >
-                View Jobs
+                View All Jobs
               </Link>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {TRENDING_CHECKS.map((item) => (
-              <div key={item.title} className="group">
-                <div className="relative bg-white border-2 border-brand-black mb-4 overflow-hidden aspect-[4/5] shadow-brutal group-hover:shadow-brutal-lg group-hover:-translate-y-1 transition-all duration-300">
-                  {item.badge && (
-                    <span
-                      className={`absolute top-3 left-3 border-2 px-2 py-1 text-xs font-bold z-10 uppercase tracking-widest ${item.badgeStyle}`}
-                    >
-                      {item.badge}
+              <div
+                key={item.title}
+                className="bg-white border-2 border-brand-black shadow-brutal flex flex-col justify-between hover:-translate-y-1 hover:shadow-brutal-lg transition-all duration-200"
+              >
+                <div className="p-5 space-y-4">
+                  <div className="flex items-start justify-between gap-2 min-h-[26px]">
+                    <span className="font-mono text-[10px] font-bold uppercase text-gray-500">
+                      Median CTC
                     </span>
-                  )}
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <Link
-                    href={`/salary?q=${encodeURIComponent(item.title)}`}
-                    className="absolute bottom-0 left-0 w-full bg-brand-black text-white py-4 font-bold uppercase translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex items-center justify-center gap-2 hover:bg-brand-lime hover:text-brand-black border-t-2 border-brand-black"
-                  >
-                    Check CTC <Search className="w-4 h-4" />
-                  </Link>
-                </div>
-                <div className="flex justify-between items-start gap-3">
-                  <div className="min-w-0">
-                    <h3 className="font-bold uppercase text-lg leading-tight group-hover:text-brand-lime bg-brand-black text-white px-1 inline-block transition-colors">
-                      {item.title}
+                    {item.badge && (
+                      <span
+                        className={`border-2 px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider ${item.badgeStyle}`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
+                    <div className="text-3xl font-black tracking-tight text-brand-black">
+                      {item.price}
+                    </div>
+                    <h3 className="font-black uppercase text-base mt-2 leading-tight">
+                      {item.role}
                     </h3>
-                    <p className="text-xs text-gray-500 font-mono mt-1 uppercase">
-                      {item.subtitle}
+                    <p className="font-mono text-[11px] text-gray-600 mt-1">
+                      {item.meta}
                     </p>
                   </div>
-                  <span className="font-mono font-bold text-base border-b-2 border-brand-lime whitespace-nowrap shrink-0">
-                    {item.price}
-                  </span>
+
+                  <div className="pt-1 space-y-1.5">
+                    <div className="flex justify-between font-mono text-[10px] uppercase text-gray-500">
+                      <span>Typical Range</span>
+                      <span className="font-bold text-brand-black">{item.rangeLabel}</span>
+                    </div>
+                    <div className="relative h-3 w-full bg-brand-gray border-2 border-brand-black">
+                      <div
+                        className="h-full bg-brand-lime"
+                        style={{ marginLeft: `${item.barLeft}%`, width: `${item.barWidth}%` }}
+                      />
+                      <div
+                        className="absolute -top-1 w-1.5 h-5 bg-brand-black"
+                        style={{ left: `${item.medianPos}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {item.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="border border-brand-black/30 bg-brand-white px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-gray-700"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
+
+                <Link
+                  href={`/salary?q=${encodeURIComponent(item.title)}`}
+                  className="w-full bg-brand-black text-brand-white py-3 px-4 font-bold uppercase text-xs tracking-wider flex items-center justify-between hover:bg-brand-lime hover:text-brand-black transition-colors border-t-2 border-brand-black"
+                >
+                  Check CTC <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 3: Dark Process Section */}
-      <section className="bg-brand-black text-brand-white py-24 px-6 border-b-2 border-brand-black overflow-hidden relative">
+      {/* Section 3: How It Works */}
+      <section className="bg-brand-black text-brand-white py-20 md:py-24 px-6 border-b-2 border-brand-black overflow-hidden relative">
         <div
-          className="absolute inset-0 z-0 opacity-10"
+          className="absolute inset-0 z-0 opacity-10 pointer-events-none"
           style={{
             backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)",
             backgroundSize: "20px 20px",
           }}
         />
 
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-24">
-            <h2 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter text-transparent text-stroke-white">
-              The Process
-            </h2>
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+            <div>
+              <span className="inline-block bg-brand-lime text-brand-black px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider mb-4">
+                How It Works
+              </span>
+              <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight leading-none">
+                Three steps to <br />
+                your fair number
+              </h2>
+            </div>
+            <p className="font-mono text-sm text-gray-400 max-w-sm">
+              No sign-up or resume upload required. Check your offer against live openings in under a minute.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-16 relative">
-            <div className="hidden md:block absolute top-12 left-0 w-full h-1 bg-brand-lime border-y border-white -z-10 bg-[linear-gradient(90deg,_transparent_50%,_rgba(0,0,0,1)_50%)] bg-[length:20px_20px]" />
-
-            <div className="relative group">
-              <div className="w-24 h-24 bg-brand-lime border-4 border-white text-brand-black flex items-center justify-center text-4xl font-black rounded-full mx-auto mb-8 shadow-[8px_8px_0px_0px_rgba(255,255,255,1)] group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all">
-                1
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white/5 border-2 border-white/20 p-6 flex flex-col justify-between hover:border-brand-lime transition-colors">
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="w-11 h-11 bg-brand-lime text-brand-black border-2 border-brand-lime flex items-center justify-center font-mono font-black text-lg">
+                    01
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-gray-400">
+                    Input
+                  </span>
+                </div>
+                <h3 className="text-2xl font-black uppercase tracking-tight mb-3">
+                  Enter Role &amp; CTC
+                </h3>
+                <p className="font-mono text-gray-300 text-sm leading-relaxed">
+                  Add your job title, years of experience, city, and current or offered CTC.
+                </p>
               </div>
-              <h3 className="text-3xl font-black uppercase text-center mb-4 italic">
-                Enter Role &amp; CTC
-              </h3>
-              <p className="text-center font-mono text-gray-400 text-sm leading-relaxed px-4">
-                Type your job title, years of experience, city, and current CTC.
-              </p>
+              <div className="mt-6 border border-white/20 bg-black/40 px-3 py-2 font-mono text-xs text-brand-lime truncate">
+                React Dev, 3 yrs, Bengaluru, 14 LPA
+              </div>
             </div>
 
-            <div className="relative group">
-              <div className="w-24 h-24 bg-brand-black border-4 border-white text-brand-lime flex items-center justify-center text-4xl font-black rounded-full mx-auto mb-8 shadow-[8px_8px_0px_0px_rgba(210,248,0,1)] group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all">
-                2
+            <div className="bg-white/5 border-2 border-white/20 p-6 flex flex-col justify-between hover:border-brand-lime transition-colors">
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="w-11 h-11 bg-brand-lime text-brand-black border-2 border-brand-lime flex items-center justify-center font-mono font-black text-lg">
+                    02
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-gray-400">
+                    Benchmark
+                  </span>
+                </div>
+                <h3 className="text-2xl font-black uppercase tracking-tight mb-3">
+                  Scan Live Jobs
+                </h3>
+                <p className="font-mono text-gray-300 text-sm leading-relaxed">
+                  We match your profile against thousands of direct ATS roles and live salary search data.
+                </p>
               </div>
-              <h3 className="text-3xl font-black uppercase text-center mb-4 italic">
-                Scan Live Jobs
-              </h3>
-              <p className="text-center font-mono text-gray-400 text-sm leading-relaxed px-4">
-                We check live tech openings and real Indian salary benchmarks.
-              </p>
+              <div className="mt-6 flex flex-wrap gap-1.5">
+                {["Greenhouse", "Ashby", "Lever", "Workday"].map((ats) => (
+                  <span
+                    key={ats}
+                    className="border border-white/25 bg-black/40 px-2 py-1 font-mono text-[10px] uppercase text-gray-200"
+                  >
+                    {ats}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            <div className="relative group">
-              <div className="w-24 h-24 bg-brand-white border-4 border-brand-lime text-brand-black flex items-center justify-center text-4xl font-black rounded-full mx-auto mb-8 shadow-[8px_8px_0px_0px_rgba(100,100,100,1)] group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all">
-                3
+            <div className="bg-white/5 border-2 border-white/20 p-6 flex flex-col justify-between hover:border-brand-lime transition-colors">
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="w-11 h-11 bg-brand-lime text-brand-black border-2 border-brand-lime flex items-center justify-center font-mono font-black text-lg">
+                    03
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-gray-400">
+                    Verdict
+                  </span>
+                </div>
+                <h3 className="text-2xl font-black uppercase tracking-tight mb-3">
+                  Know Your Worth
+                </h3>
+                <p className="font-mono text-gray-300 text-sm leading-relaxed">
+                  See the typical market band, median pay, and open roles paying above your offer.
+                </p>
               </div>
-              <h3 className="text-3xl font-black uppercase text-center mb-4 italic">
-                Know Your Worth
-              </h3>
-              <p className="text-center font-mono text-gray-400 text-sm leading-relaxed px-4">
-                See the fair market CTC, typical range, and if you&apos;re underpaid.
-              </p>
+              <div className="mt-6 space-y-1.5">
+                <div className="flex justify-between font-mono text-[10px] uppercase text-gray-400">
+                  <span>14 LPA</span>
+                  <span className="text-brand-lime font-bold">17-24 LPA Band</span>
+                </div>
+                <div className="relative h-3 bg-white/10 border border-white/25">
+                  <div
+                    className="h-full bg-brand-lime"
+                    style={{ marginLeft: "30%", width: "45%" }}
+                  />
+                  <div
+                    className="absolute -top-1 w-2 h-5 bg-white"
+                    style={{ left: "14%" }}
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="text-center mt-20">
+          <div className="mt-12 flex flex-wrap items-center gap-4">
             <Link
               href="/salary"
-              className="inline-block bg-brand-lime text-brand-black px-12 py-5 font-black uppercase tracking-widest text-lg hover:bg-white transition-colors border-2 border-white shadow-[8px_8px_0px_0px_#ffffff]"
+              className="inline-flex items-center gap-2 bg-brand-lime text-brand-black px-8 py-4 font-black uppercase tracking-wider text-sm hover:bg-white transition-colors border-2 border-brand-lime hover:border-white shadow-[4px_4px_0px_0px_#ffffff]"
             >
-              Check My CTC
+              Check My CTC <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/jobs"
+              className="inline-flex items-center gap-2 bg-transparent text-brand-white px-8 py-4 font-bold uppercase tracking-wider text-sm border-2 border-white/40 hover:border-brand-lime hover:text-brand-lime transition-colors"
+            >
+              Browse Open Jobs
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Section 4: Lime Contact / Collage Section */}
-      <section className="relative bg-brand-lime min-h-screen border-b-2 border-brand-black overflow-hidden p-4 md:p-12">
-        <div className="absolute right-0 top-0 h-full w-12 bg-white/50 border-l-2 border-brand-black hidden xl:flex items-center justify-center z-0">
-          <span className="writing-vertical-rl rotate-180 font-bold tracking-widest text-xs opacity-50 whitespace-nowrap">
-            WORTH-IT PRICE INTELLIGENCE • WORTH-IT PRICE INTELLIGENCE • WORTH-IT PRICE INTELLIGENCE
-          </span>
-        </div>
-
-        <svg
-          className="absolute right-20 bottom-0 w-48 h-full z-0 opacity-20 pointer-events-none"
-          viewBox="0 0 100 400"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M50,0 Q60,50 40,100 T60,200 T40,300 T60,400"
-            stroke="black"
-            strokeWidth="10"
-            fill="none"
-          />
-          <path
-            d="M50,0 Q60,50 40,100 T60,200 T40,300 T60,400"
-            stroke="white"
-            strokeWidth="2"
-            fill="none"
-          />
-        </svg>
-
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 relative z-10">
-          {/* Left Text Block */}
-          <div className="md:col-span-5 flex flex-col justify-center space-y-6 pt-12">
-            <div className="uppercase font-bold text-xs tracking-widest border-b border-brand-black w-fit pb-1">
+      {/* Section 4: Pay Transparency */}
+      <section className="relative bg-brand-lime py-20 md:py-24 px-6 border-b-2 border-brand-black">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left Copy */}
+          <div className="lg:col-span-5 space-y-6">
+            <span className="inline-block border-2 border-brand-black bg-brand-white px-3 py-1 font-mono font-bold text-xs uppercase tracking-wider shadow-brutal-sm">
               Pay Transparency
-            </div>
-            <h2 className="text-5xl md:text-7xl font-black uppercase leading-none tracking-tighter">
-              Know Your <br /> Market <br /> Worth Today
+            </span>
+            <h2 className="text-4xl md:text-6xl font-black uppercase leading-[0.95] tracking-tight text-brand-black">
+              Know your <br />
+              market worth <br />
+              before negotiating
             </h2>
-            <p className="text-sm md:text-base font-mono leading-relaxed max-w-md">
-              Companies know the exact salary band for every role, and you should too.
-              Worth-It benchmarks your CTC against live Indian tech openings so
-              you never leave money on the table.
+            <p className="text-sm md:text-base font-mono leading-relaxed text-brand-black/85 max-w-md">
+              Companies already know the salary band for every role. Worth-It checks your CTC against live Indian and global tech openings so you can negotiate with real numbers.
             </p>
 
-            <Link
-              href="/salary"
-              className="w-fit bg-brand-white px-8 py-3 border-2 border-brand-black font-bold uppercase text-sm shadow-brutal hover:bg-brand-black hover:text-brand-white transition-colors flex items-center gap-2"
-            >
-              Check My CTC <ArrowRight className="w-4 h-4" />
-            </Link>
-
-            <div className="relative mt-12 w-full max-w-sm">
-              <div className="absolute -top-6 -left-6 text-4xl">⚡</div>
-              <img
-                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop"
-                alt="Tech Team"
-                className="w-full h-[360px] object-cover border-2 border-brand-black shadow-brutal-lg grayscale hover:grayscale-0 transition-all duration-500"
-              />
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/salary"
+                className="bg-brand-black text-brand-white px-7 py-3.5 border-2 border-brand-black font-bold uppercase text-sm shadow-[4px_4px_0px_0px_#FAF9F5] hover:bg-brand-white hover:text-brand-black transition-colors inline-flex items-center gap-2"
+              >
+                Check My CTC <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/docs"
+                className="bg-brand-white text-brand-black px-7 py-3.5 border-2 border-brand-black font-bold uppercase text-sm shadow-brutal-sm hover:bg-brand-black hover:text-brand-white transition-colors inline-flex items-center gap-2"
+              >
+                API Docs
+              </Link>
             </div>
           </div>
 
-          {/* Right Collage Block */}
-          <div className="md:col-span-7 relative h-full min-h-[720px] hidden md:block">
-            <div className="absolute top-0 right-0 md:right-10 w-64 md:w-80 bg-white p-4 pb-12 border-2 border-brand-black shadow-brutal-lg rotate-3 hover:rotate-0 transition-all z-20 hover:z-50">
-              <div className="flex justify-between text-[10px] font-bold uppercase mb-2">
-                <span>Worth-It</span>
-                <span>Bengaluru 2026</span>
+          {/* Right Structured Data Grid */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="bg-brand-white border-2 border-brand-black p-6 shadow-brutal">
+              <div className="font-mono text-[11px] font-bold uppercase text-gray-500 mb-2">
+                Direct ATS Index
               </div>
-              <img
-                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop"
-                alt="Developer Workspace"
-                className="w-full aspect-[4/5] object-cover border border-brand-gray"
-              />
+              <div className="text-4xl font-black tracking-tight text-brand-black">
+                Thousands
+              </div>
+              <p className="font-mono text-xs text-gray-700 mt-2 leading-relaxed">
+                Active job roles synced daily from company career boards, not stale reposts.
+              </p>
             </div>
 
-            <div className="absolute top-[280px] left-0 md:left-10 w-56 bg-white p-3 pb-8 border-2 border-brand-black shadow-brutal-lg -rotate-6 hover:rotate-0 transition-all z-30 hover:z-50">
-              <div className="flex justify-between text-[10px] font-bold uppercase mb-2">
-                <span>Worth-It</span>
-                <span>+25% Hike</span>
+            <div className="bg-brand-white border-2 border-brand-black p-6 shadow-brutal">
+              <div className="font-mono text-[11px] font-bold uppercase text-gray-500 mb-2">
+                Supported Platforms
               </div>
-              <img
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop"
-                alt="Tech Lead"
-                className="w-full aspect-square object-cover"
-              />
+              <div className="text-4xl font-black tracking-tight text-brand-black">
+                6 Feeds
+              </div>
+              <p className="font-mono text-xs text-gray-700 mt-2 leading-relaxed">
+                Greenhouse, Ashby, Lever, SmartRecruiters, Rippling, and Workday.
+              </p>
             </div>
 
-            <div className="absolute bottom-16 left-10 md:left-32 w-60 bg-white p-3 pb-8 border-2 border-brand-black shadow-brutal-lg rotate-2 hover:rotate-0 transition-all z-10 hover:z-50">
-              <div className="flex justify-between text-[10px] font-bold uppercase mb-2">
-                <span>Worth-It</span>
-                <span>Fair CTC</span>
+            <div className="bg-brand-white border-2 border-brand-black p-6 shadow-brutal">
+              <div className="font-mono text-[11px] font-bold uppercase text-gray-500 mb-2">
+                Privacy First
               </div>
-              <img
-                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop"
-                alt="Engineering Sync"
-                className="w-full aspect-square object-cover"
-              />
+              <div className="text-4xl font-black tracking-tight text-brand-black">
+                No Login
+              </div>
+              <p className="font-mono text-xs text-gray-700 mt-2 leading-relaxed">
+                Benchmark offers immediately with zero account creation or inbox clutter.
+              </p>
             </div>
 
-            <div className="absolute bottom-0 right-0 md:right-20 w-64 bg-white p-3 pb-8 border-2 border-brand-black shadow-brutal-lg -rotate-3 hover:rotate-0 transition-all z-20 hover:z-50">
-              <div className="flex justify-between text-[10px] font-bold uppercase mb-2">
-                <span>Worth-It</span>
-                <span>Remote India</span>
+            <div className="bg-brand-black text-brand-white border-2 border-brand-black p-6 shadow-brutal">
+              <div className="font-mono text-[11px] font-bold uppercase text-brand-lime mb-2">
+                Coverage
               </div>
-              <img
-                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop"
-                alt="Startup Team"
-                className="w-full aspect-square object-cover"
-              />
+              <div className="text-4xl font-black tracking-tight text-brand-white">
+                India + Global
+              </div>
+              <p className="font-mono text-xs text-gray-300 mt-2 leading-relaxed">
+                Compare Bengaluru, Mumbai, Pune, and Gurugram LPA bands alongside remote roles.
+              </p>
             </div>
           </div>
         </div>

@@ -15,7 +15,7 @@ export default function Navbar({ isAuthenticated = false }: { isAuthenticated?: 
   const publicItems = [
     { label: "Home", href: "/" },
     { label: "Jobs", href: "/jobs" },
-    { label: "Privacy", href: "/privacy" },
+    { label: "Docs", href: "/docs" },
   ];
 
   const adminItems = [
@@ -30,12 +30,16 @@ export default function Navbar({ isAuthenticated = false }: { isAuthenticated?: 
   return (
     <>
       {/* Top Marquee */}
-      <div className="bg-brand-lime text-brand-black overflow-hidden py-2 whitespace-nowrap relative border-b-2 border-brand-black z-50">
-        <div className="inline-block animate-marquee-left font-bold uppercase tracking-wider text-sm md:text-base">
-          <span className="mx-4">+++ LIVE INDIA TECH SALARIES +++ CHECK IF YOUR CTC IS WORTH-IT +++ BETA ACCESS: FREE WHILE IT LASTS</span>
-          <span className="mx-4">+++ LIVE INDIA TECH SALARIES +++ CHECK IF YOUR CTC IS WORTH-IT +++ BETA ACCESS: FREE WHILE IT LASTS</span>
-          <span className="mx-4">+++ LIVE INDIA TECH SALARIES +++ CHECK IF YOUR CTC IS WORTH-IT +++ BETA ACCESS: FREE WHILE IT LASTS</span>
-          <span className="mx-4">+++ LIVE INDIA TECH SALARIES +++ CHECK IF YOUR CTC IS WORTH-IT +++ BETA ACCESS: FREE WHILE IT LASTS</span>
+      <div className="bg-brand-black text-brand-lime overflow-hidden py-2 whitespace-nowrap relative border-b-2 border-brand-black z-50">
+        <div className="inline-block animate-marquee-left font-mono font-bold uppercase tracking-widest text-xs md:text-sm">
+          <span className="mx-6">LIVE INDIA &amp; GLOBAL TECH SALARIES</span>
+          <span className="mx-6">THOUSANDS OF DIRECT ATS ROLES</span>
+          <span className="mx-6">CHECK IF YOUR CTC IS WORTH IT</span>
+          <span className="mx-6">FREE BETA ACCESS</span>
+          <span className="mx-6">LIVE INDIA &amp; GLOBAL TECH SALARIES</span>
+          <span className="mx-6">THOUSANDS OF DIRECT ATS ROLES</span>
+          <span className="mx-6">CHECK IF YOUR CTC IS WORTH IT</span>
+          <span className="mx-6">FREE BETA ACCESS</span>
         </div>
       </div>
 
@@ -79,7 +83,12 @@ export default function Navbar({ isAuthenticated = false }: { isAuthenticated?: 
             ) : (
               <Link
                 href="/salary"
-                className="h-full flex items-center bg-brand-black text-brand-white px-8 font-bold text-sm uppercase hover:bg-brand-lime hover:text-brand-black transition-colors border-l-2 border-brand-black"
+                className={cn(
+                  "h-full flex items-center px-8 font-bold text-sm uppercase transition-colors border-l-2 border-brand-black",
+                  pathname === "/salary"
+                    ? "bg-brand-lime text-brand-black"
+                    : "bg-brand-black text-brand-white hover:bg-brand-lime hover:text-brand-black"
+                )}
               >
                 Check CTC
               </Link>

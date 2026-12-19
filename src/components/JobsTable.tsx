@@ -74,36 +74,81 @@ export default function JobsTable({
 
   return (
     <div className="space-y-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="relative flex-1 max-w-md">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-black/60" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search role, company, or skill..."
+            className="w-full pl-10 pr-4 py-2.5 bg-white border-2 border-brand-black text-sm font-mono focus:outline-none focus:ring-4 focus:ring-brand-lime placeholder:text-gray-400 shadow-brutal-sm"
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            { label: "All", city: "all", level: "all" },
+            { label: "Bengaluru", city: "bengaluru", level: levelFilter },
+            { label: "Mumbai", city: "mumbai", level: levelFilter },
+            { label: "Remote", city: "remote", level: levelFilter },
+            { label: "Senior", city: cityFilter, level: "senior" },
+          ].map((chip) => {
+            const active =
+              chip.label === "All"
+                ? cityFilter === "all" && levelFilter === "all" && !query
+                : chip.label === "Senior"
+                  ? levelFilter === "senior"
+                  : cityFilter === chip.city;
+            return (
+              <button
+                key={chip.label}
+                type="button"
+                onClick={() => {
+                  if (chip.label === "All") {
+                    setQuery("");
+                    setCityFilter("all");
+                    setLevelFilter("all");
+                  } else if (chip.label === "Senior") {
+                    setLevelFilter((prev) => (prev === "senior" ? "all" : "senior"));
+                  } else {
+                    setCityFilter((prev) => (prev === chip.city ? "all" : chip.city));
+                  }
+                }}
+                className={`px-3 py-2 border-2 border-brand-black font-mono text-xs font-bold uppercase transition-colors cursor-pointer ${
+                  active
+                    ? "bg-brand-lime text-brand-black shadow-brutal-sm"
+                    : "bg-white text-brand-black hover:bg-brand-lime/40"
+                }`}
+              >
+                {chip.label}
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            onClick={() => setShowFilter((prev) => !prev)}
+            className={`flex items-center gap-1.5 px-3.5 py-2 border-2 border-brand-black font-bold uppercase tracking-wider text-xs transition-all cursor-pointer ${
+              showFilter
+                ? "bg-brand-black text-brand-lime"
+                : "bg-white text-brand-black hover:bg-brand-lime"
+            }`}
+          >
+            <Filter className="w-3.5 h-3.5" /> More
+          </button>
+        </div>
+      </div>
+
       <div className="flex items-center justify-between">
-        <span className="font-mono text-xs font-bold uppercase text-gray-500">
+        <span className="font-mono text-xs font-bold uppercase text-gray-600">
           Showing {visibleJobs.length} of {total.toLocaleString()} roles
         </span>
-        <button
-          type="button"
-          onClick={() => setShowFilter((prev) => !prev)}
-          className={`flex items-center gap-2 px-4 py-2 border-2 border-brand-black font-bold uppercase tracking-widest text-xs transition-all shadow-brutal-sm cursor-pointer ${
-            showFilter
-              ? "bg-brand-lime text-brand-black"
-              : "bg-white text-brand-black hover:bg-brand-lime"
-          }`}
-        >
-          <Filter className="w-4 h-4" /> Filter
-        </button>
       </div>
 
       <div className="bg-white border-2 border-brand-black shadow-brutal-lg">
         {showFilter && (
-          <div className="p-4 border-b-2 border-brand-black bg-brand-gray/40 flex flex-col sm:flex-row gap-3">
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-black" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="SEARCH ROLE, COMPANY, CITY..."
-                className="w-full pl-11 pr-4 py-2.5 bg-white border-2 border-brand-black text-sm font-mono font-bold uppercase tracking-widest focus:outline-none focus:ring-4 focus:ring-brand-lime placeholder:text-gray-400"
-              />
-            </div>
+          <div className="p-4 border-b-2 border-brand-black bg-brand-gray/60 flex flex-col sm:flex-row gap-3">
             <select
               value={cityFilter}
               onChange={(e) => setCityFilter(e.target.value)}
@@ -168,7 +213,13 @@ export default function JobsTable({
                     {job.location}
                   </td>
                   <td className="px-6 py-4">
-                    <span className="px-2 py-0.5 bg-brand-sky/30 border border-brand-black font-mono text-[10px] font-bold uppercase whitespace-nowrap">
+                    <span
+                      className={`inline-block px-2.5 py-1 border font-mono text-[11px] font-bold whitespace-nowrap ${
+                        job.salary
+                          ? "bg-brand-lime/35 border-brand-black text-brand-black"
+                          : "bg-brand-gray/70 border-brand-black/30 text-gray-500 uppercase text-[10px]"
+                      }`}
+                    >
                       {job.salary || "Not Disclosed"}
                     </span>
                   </td>
